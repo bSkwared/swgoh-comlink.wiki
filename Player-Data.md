@@ -1,0 +1,1 @@
+Information about retrieving player data and using it for specific purposes will go here. If page grows too large it will be broken up by placing specific information on separate pages using the /Game-Data/{new page} format.

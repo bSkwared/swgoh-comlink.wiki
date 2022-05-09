@@ -1,0 +1,1 @@
+This page will help you test out the api, briefly go over the endpoints and options for payloads, and possibly help you get it set up in an online environment.

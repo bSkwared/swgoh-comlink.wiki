@@ -45,25 +45,25 @@ Returns the metadata for the game.\
 
 ##### Parameters
 **`payload`** *Object* | Optional\
-The object containing request information. Contains id.
+The object containing request information. Contains clientSpecs.
 
 **`payload.clientSpecs`** *Object* | Optional\
 The object containing client specifications to return the metadata for. Contains: platform, bundleId, externalVersion, internalVersion, region.
 
 **`payload.clientSpecs.platform`** *String* | Optional\
-?
+The device platform.
 
 **`payload.clientSpecs.bundleId`** *String* | Optional\
-?
+The bundle ID.
 
 **`payload.clientSpecs.externalVersion`** *String* | Optional\
-?
+The external version.
 
 **`payload.clientSpecs.internalVersion`** *String* | Optional\
-?
+The internal version.
 
 **`payload.clientSpecs.region`** *String* | Optional\
-?
+The region.
 
 **`enums`** *Boolean* | Optional\
 Indicates if the data should be returned using the enum values instead of assigned integers.

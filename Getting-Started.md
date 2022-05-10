@@ -7,11 +7,12 @@ First you will need to download the proper file as outlined in the [Readme.md](h
 2. [Endpoints](/Getting-Started#endpoints)
    - [/enums](/Getting-Started#enums)
    - [/localization](/Getting-Started#localization)
+   - [/metadata](/Getting-Started#metadata)
    - [/data](/Getting-Started#data)
    - [/player](/Getting-Started#player)
    - [/playerArena](/Getting-Started#playerarena)
 3. [Testing](/Getting-Started#testing)
-2. [Online Setup](/Getting-Started#online-setup)
+4. [Online Setup](/Getting-Started#online-setup)
 
 
 ## Documentation
@@ -20,7 +21,7 @@ There is an openapi.json file and Swagger UI (api-docs) served from the service 
 
 Swagger UI will display the information in a graphical way, which will also allow you to test the end points and download the response directly in the browser. Due to the file size of the response, the following endpoints may crash your browser:
 - /localization
-- /data (using arguments requestSegment: 0 and requestSegment: 3)
+- /data
 
 To test out these endpoints it is better to use Postman and choose for it to download rather than display in the console. More information about testing in Postman is discussed below.
 
@@ -36,6 +37,52 @@ Detailed information about the returned data, examples of using it, and ways to 
 ### /enums
 Returns an object containing all of the game data enums.\
 **`Request Method:`** GET
+
+
+### /metadata
+Returns the metadata for the game.\
+**`Request Method:`** POST
+
+##### Parameters
+**`payload`** *Object* | Optional\
+The object containing request information. Contains id.
+
+**`payload.clientSpecs`** *Object* | Optional\
+The object containing client specifications to return the metadata for. Contains: platform, bundleId, externalVersion, internalVersion, region.
+
+**`payload.clientSpecs.platform`** *String* | Optional\
+?
+
+**`payload.clientSpecs.bundleId`** *String* | Optional\
+?
+
+**`payload.clientSpecs.externalVersion`** *String* | Optional\
+?
+
+**`payload.clientSpecs.internalVersion`** *String* | Optional\
+?
+
+**`payload.clientSpecs.region`** *String* | Optional\
+?
+
+**`enums`** *Boolean* | Optional\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+  "payload": {
+    "clientSpecs": {
+      "platform": "string",
+      "bundleId": "string",
+      "externalVersion": "string",
+      "internalVersion": "string",
+      "region": "string"
+    }
+  },
+  "enums": false
+}
+```
 
 
 ### /localization

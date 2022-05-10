@@ -1,1 +1,73 @@
-This page will help you test out the api, briefly go over the endpoints and options for payloads, and possibly help you get it set up in an online environment.
+First you will need to download the proper file as outlined in the [Readme.md](https://gitlab.com/swgoh-tools/swgoh-comlink/-/blob/master/README.md) documentation. Once you have downloaded the file you will need to run it. The api will be using Port 3000 by default. To change the port you will need to change the PORT variable which is also outlined in the Readme.
+
+## Table of Contents
+1. [Documentation](/Getting-Started#documentation)
+2. [Endpoints](/Getting-Started#endpoints)
+   - [/enums](/Getting-Started#enums)
+
+## Documentation
+### Built in documentation
+There is an openapi.json file and Swagger UI (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has. 
+
+Swagger UI will display the information in a graphical way, which will also allow you to test the end points and download the response directly in the browser. Due to the file size of the response, the following endpoints may crash your browser:
+- /localization
+- /data (using arguments requestSegment: 0 and requestSegment: 3)
+
+To test out these endpoints it is better to use Postman and choose for it to download rather than display in the console. More information about testing in Postman is discussed below.
+
+### Additional documentation
+Detailed information about the returned data, examples of using it, and ways to parse it can be found on these wiki pages:
+- [Game Data](Game-Data)
+- [Player Data](Player-Data)
+- [Guild Data](Guild-Data)
+
+
+## Endpoints
+### /enums
+Returns an object containing all of the game data enums.\
+**`Request Method:`** GET
+
+### /data
+Returns multiple objects containing various different game data. The data can be returned in one large request or in multiple small requests.\
+**`Request Method:`** POST
+
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. Contains version, includePveUnits and requestSegment.
+
+**`payload.version`** *String*\
+The game data version being requested. The latest game version will always be found in the metadata endpoint in the key "latestGamedataVersion".
+
+**`payload.includePveUnits`** *Boolean*\
+Specifies whether you want the game data to include NPC unit information. Currently this option only affects the NPC information found within the *units* object.
+
+**`payload.requestSegment`** *Integer*\
+Used to indicate if you want all of the data at once or to request it in pieces. For detailed information on the returned data see the [Game Data](Game-Data) page.
+>`0` = All data, 200+ MB\
+>`1` = Partial data A, about 50 MB\
+>`2` = Partial data B, about 50 MB\
+>`3` = Partial data C, 80+ MB, 50+ MB with includePveUnits: false\
+>`4` = Partial data D, 25+ MB
+
+**`enums`** *Boolean*\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+ "payload": {
+    "version": "0.28.6:benKkOetTsaMZVWKY4E-LA",
+    "includePveUnits": true,
+    "requestSegment": 0
+ },
+ "enums": false
+}
+```
+
+
+## Testing
+### Postman
+
+
+## Online Setup
+(Coming Soon) Information about 

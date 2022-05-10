@@ -12,7 +12,6 @@ First you will need to download the proper file as outlined in the [Readme.md](h
    - [/player](/Getting-Started#player)
    - [/playerArena](/Getting-Started#playerarena)
 3. [Testing](/Getting-Started#testing)
-4. [Online Setup](/Getting-Started#online-setup)
 
 
 ## Documentation
@@ -204,6 +203,10 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ## Testing
 ### Postman
+To test using [Postman](https://www.postman.com/) you will need to first have SWGoH Comlink running. 
 
-## Online Setup
-To be added
+Within Postman choose to create a new request. In the address bar put `http://localhost:3000/` followed by the endpoint you want to test. The above [endpoint](Getting-Started#endpoints) documentation will indicate if you should choose POST or GET for the request. You will also find examples of the request body that you can copy and paste directly to Postman. 
+
+In Postman under the address bar select `Body`, then select the `raw` option and change the type in the dropdown menu at the end to `JSON`. From there you will just paste the request body directly as is into the textbox.
+
+If the request is too large for your system to process within Postman, instead of choosing `Send`, click the down arrow next to it and select `Send and Download`. This will place it on your hard drive and you can try opening it with a different application that can handle the file size.

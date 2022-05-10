@@ -2,8 +2,8 @@ First you will need to download the proper file as outlined in the [Readme.md](h
 
 ## Table of Contents
 1. [Documentation](/Getting-Started#documentation)
-   - [Built in Documentation](/Getting-Started#builtindocumentation)
-   - [Additional Documentation](/Getting-Started#additionaldocumentation)
+   - [Built in Documentation](/Getting-Started#built-in-documentation)
+   - [Additional Documentation](/Getting-Started#additional-documentation)
 2. [Endpoints](/Getting-Started#endpoints)
    - [/enums](/Getting-Started#enums)
    - [/localization](/Getting-Started#localization)
@@ -11,7 +11,7 @@ First you will need to download the proper file as outlined in the [Readme.md](h
    - [/player](/Getting-Started#player)
    - [/playerArena](/Getting-Started#playerarena)
 3. [Testing](/Getting-Started#testing)
-2. [Online Setup](/Getting-Started#onlinesetup)
+2. [Online Setup](/Getting-Started#online-setup)
 
 
 ## Documentation

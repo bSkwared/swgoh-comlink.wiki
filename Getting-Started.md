@@ -73,7 +73,7 @@ Indicates if the data should be returned using the enum values instead of assign
 {
   "payload": {
     "clientSpecs": {
-      "platform": "string",
+      "platform": "Android",
       "bundleId": "string",
       "externalVersion": "string",
       "internalVersion": "string",

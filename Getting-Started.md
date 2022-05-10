@@ -2,8 +2,17 @@ First you will need to download the proper file as outlined in the [Readme.md](h
 
 ## Table of Contents
 1. [Documentation](/Getting-Started#documentation)
+   - [Built in Documentation](/Getting-Started#builtindocumentation)
+   - [Additional Documentation](/Getting-Started#additionaldocumentation)
 2. [Endpoints](/Getting-Started#endpoints)
    - [/enums](/Getting-Started#enums)
+   - [/localization](/Getting-Started#localization)
+   - [/data](/Getting-Started#data)
+   - [/player](/Getting-Started#player)
+   - [/playerArena](/Getting-Started#playerarena)
+3. [Testing](/Getting-Started#testing)
+2. [Online Setup](/Getting-Started#onlinesetup)
+
 
 ## Documentation
 ### Built in documentation
@@ -14,6 +23,7 @@ Swagger UI will display the information in a graphical way, which will also allo
 - /data (using arguments requestSegment: 0 and requestSegment: 3)
 
 To test out these endpoints it is better to use Postman and choose for it to download rather than display in the console. More information about testing in Postman is discussed below.
+
 
 ### Additional documentation
 Detailed information about the returned data, examples of using it, and ways to parse it can be found on these wiki pages:
@@ -26,6 +36,30 @@ Detailed information about the returned data, examples of using it, and ways to 
 ### /enums
 Returns an object containing all of the game data enums.\
 **`Request Method:`** GET
+
+
+### /localization
+Returns multiple objects containing values for names and descriptions for several different languages.\
+**`Request Method:`** POST
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. Contains id.
+
+**`payload.id`** *String*\
+The localization version being requested. The latest localization version will always be found in the metadata endpoint in the key "latestLocalizationBundleVersion".
+
+**`enums`** *Boolean* | Optional\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+  "payload": {
+    "id": "AfjAusw7RraFX011_Kwi2Q"
+  }
+}
+```
+
 
 ### /data
 Returns multiple objects containing various different game data. The data can be returned in one large request or in multiple small requests.\
@@ -65,9 +99,64 @@ Indicates if the data should be returned using the enum values instead of assign
 ```
 
 
-## Testing
-### Postman
+### /player
+Returns a players profile including roster.\
+**`Request Method:`** POST
 
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. Contains allyCode and/or playerId.
+
+**`payload.allyCode`** *String*\
+The ally code of the player you want the profile of.
+
+**`payload.playerId`** *String* | Optional\
+The player ID of the player you want the profile of.
+
+**`enums`** *Boolean*\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+  "payload": {
+    "allyCode": "596966614"
+  },
+  "enums": false
+}
+```
+
+
+### /playerArena
+Returns only a players arena profile. Includes Squad Arena, Fleet Arena, and Grand Arena.\
+**`Request Method:`** POST
+
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. Contains allyCode and/or playerId.
+
+**`payload.allyCode`** *String*\
+The ally code of the player you want the profile of.
+
+**`payload.playerId`** *String* | Optional\
+The player ID of the player you want the profile of.
+
+**`enums`** *Boolean*\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+  "payload": {
+    "allyCode": "596966614"
+  },
+  "enums": false
+}
+```
+
+
+## Testing
+To be added
 
 ## Online Setup
-(Coming Soon) Information about 
+To be added

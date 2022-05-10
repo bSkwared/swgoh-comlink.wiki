@@ -203,7 +203,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 
 ## Testing
-To be added
+### Postman
 
 ## Online Setup
 To be added

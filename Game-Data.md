@@ -22,7 +22,7 @@ Used to indicate if you want all of the data at once or to request it in pieces.
 
 <details>
 <summary><b><code>requestSegment: 1</code></b><br />
-This request is about 50 MB and will return data for the following objects:</summary>
+This request will return data for the following objects:</summary>
 <ul>
 <li>battleEnvironments</li>
 <li>battleTargetingRule</li>
@@ -50,58 +50,70 @@ This request is about 50 MB and will return data for the following objects:</sum
 </ul>
 </details>
 
-**`requestSegment: 2`**\
-This will return data for the following objects:
-- ability
-- challenge
-- challengeStyle
-- cooldown
-- dailyActionCap
-- energyReward
-- galacticBundle
-- guildExchangeItem
-- guildRaid
-- linkedStoreItem
-- modRecommendation
-- mysteryBox
-- mysteryStatMod
-- raidConfig
-- recipe
-- savedSquadConfig
-- scavengerConversionSet
-- seasonDefinition
-- seasonDivisionDefinition
-- seasonRewardTable
-- seasonLeagueDefinition
-- starterGuild
-- statMod
-- statModSet
-- statProgression
-- territoryBattleDefinition
-- territoryTournamentDefinition
-- territoryTournamentDivisionDefinition
-- territoryTournamentLeagueDefinition
-- territoryWarDefinition
-- unitGuideDefintion
-- warDefinition
+<details>
+<summary><b><code>requestSegment: 2</code></b><br />
+This request will return data for the following objects:</summary>
+<ul>
+<li>ability</li>
+<li>challenge</li>
+<li>challengeStyle</li>
+<li>cooldown</li>
+<li>dailyActionCap</li>
+<li>energyReward</li>
+<li>galacticBundle</li>
+<li>guildExchangeItem</li>
+<li>guildRaid</li>
+<li>linkedStoreItem</li>
+<li>modRecommendation</li>
+<li>mysteryBox</li>
+<li>mysteryStatMod</li>
+<li>raidConfig</li>
+<li>recipe</li>
+<li>savedSquadConfig</li>
+<li>scavengerConversionSet</li>
+<li>seasonDefinition</li>
+<li>seasonDivisionDefinition</li>
+<li>seasonRewardTable</li>
+<li>seasonLeagueDefinition</li>
+<li>starterGuild</li>
+<li>statMod</li>
+<li>statModSet</li>
+<li>statProgression</li>
+<li>territoryBattleDefinition</li>
+<li>territoryTournamentDefinition</li>
+<li>territoryTournamentDivisionDefinition</li>
+<li>territoryTournamentLeagueDefinition</li>
+<li>territoryWarDefinition</li>
+<li>unitGuideDefintion</li>
+<li>warDefinition</li>
+</ul>
+</details>
 
-**`requestSegment: 3`**\
-This will return data for the following objects:
-- relicTierDefinition
-- units
+<details>
+<summary><b><code>requestSegment: 3</code></b><br />
+This request will return data for the following objects:</summary>
+<ul>
+<li>relicTierDefinition</li>
+<li>units</li>
+</ul>
+</details>
 
-**`requestSegment: 4`**\
-This will return data for the following objects:
-- artifactDefinition
-- artifactTierDefinition
-- calendarCategoryDefinition
-- campaign
-- conquestDefinition
-- conquestMission
-- consumeableDefinition
-- consumeableType
-- consumeableTierDefinition
-- dailyLoginRewardDefinition
-- recommendedSquad
-- territoryTournamentDailyRewardTable
-- unitGuideLayout
+<details>
+<summary><b><code>requestSegment: 4</code></b><br />
+This request will return data for the following objects:</summary>
+<ul>
+<li>artifactDefinition</li>
+<li>artifactTierDefinition</li>
+<li>calendarCategoryDefinition</li>
+<li>campaign</li>
+<li>conquestDefinition</li>
+<li>conquestMission</li>
+<li>consumeableDefinition</li>
+<li>consumeableType</li>
+<li>consumeableTierDefinition</li>
+<li>dailyLoginRewardDefinition</li>
+<li>recommendedSquad</li>
+<li>territoryTournamentDailyRewardTable</li>
+<li>unitGuideLayout</li>
+</ul>
+</details>

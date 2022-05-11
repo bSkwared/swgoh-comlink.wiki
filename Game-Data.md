@@ -1,3 +1,5 @@
+{::options parse_block_html="true" /}
+
 To retrieve game data from the api you will need to use the `/data` endpoint. If you do not have the latest game data version id you will need to first send a request to `/metadata` and grab the value from  `"latestGamedataVersion"` and use it for the `"version"` parameter. The request body will look like this:
 ```json
 {

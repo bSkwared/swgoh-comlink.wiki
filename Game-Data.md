@@ -1,5 +1,3 @@
-{::options parse_block_html="true" /}
-
 To retrieve game data from the api you will need to use the `/data` endpoint. If you do not have the latest game data version id you will need to first send a request to `/metadata` and grab the value from  `"latestGamedataVersion"` and use it for the `"version"` parameter. The request body will look like this:
 ```json
 {
@@ -25,29 +23,29 @@ Used to indicate if you want all of the data at once or to request it in pieces.
 <details>
 <summary><b><code>requestSegment: 1</code></b><br />
 This request is about 50 MB and will return data for the following objects:</summary>
-- battleEnvironments
-- battleTargetingRule
-- category
-- effect
-- effectIconPriority
-- environmentCollection
-- equipment
-- eventSampling
-- guildBanner
-- helpEntry
-- material
-- powerUpBundle
-- requirement
-- skill
-- targetingSet
-- playerTitle
-- persistentVfx
-- playerPortrait
-- socialStatus
-- timeZoneChangeConfig
-- table
-- unlockAnnouncementDefinition
-- xpTable
+<li>battleEnvironments</li>
+<li>battleTargetingRule</li>
+<li>category</li>
+<li>effect</li>
+<li>effectIconPriority</li>
+<li>environmentCollection</li>
+<li>equipment</li>
+<li>eventSampling</li>
+<li>guildBanner</li>
+<li>helpEntry</li>
+<li>material</li>
+<li>persistentVfx</li>
+<li>playerPortrait</li>
+<li>playerTitle</li>
+<li>powerUpBundle</li>
+<li>requirement</li>
+<li>skill</li>
+<li>socialStatus</li>
+<li>table</li>
+<li>targetingSet</li>
+<li>timeZoneChangeConfig</li>
+<li>unlockAnnouncementDefinition</li>
+<li>xpTable</li>
 </details>
 
 **`requestSegment: 2`**\

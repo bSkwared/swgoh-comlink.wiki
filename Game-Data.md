@@ -13,7 +13,7 @@ To retrieve game data from the api you will need to use the `/data` endpoint. If
 Specifies whether you want the game data to include NPC unit information. Currently this option only affects the NPC information found within the units object and will reduce the file size of it by 30+ MB.
 
 **`requestSegment`**\
-Used to indicate if you want all of the data at once or to request it in pieces.
+Used to indicate if you want all of the data at once or to request it in pieces. When requesting it in pieces each segment will still return all available objects, but only specific ones will have the data in them. You can find a list of the specific objects that get returned with data in them below for each value.
 >`0` = All data, 200+ MB\
 >`1` = Partial data A, about 50 MB\
 >`2` = Partial data B, about 50 MB\

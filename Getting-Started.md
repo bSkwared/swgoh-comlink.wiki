@@ -13,6 +13,7 @@ First you will need to download the proper file as outlined in the [Readme.md](h
    - [/playerArena](/Getting-Started#playerarena)
 3. [Testing](/Getting-Started#testing)
 
+<br />
 
 ## Documentation
 ### Built in documentation
@@ -22,7 +23,7 @@ Swagger UI will display the information in a graphical way, which will also allo
 - /localization
 - /data
 
-To test out these endpoints it is better to use Postman and choose for it to download rather than display in the console. More information about testing in Postman is discussed below.
+To test out these endpoints it is better to use Postman and choose for it to download rather than display in the console. More information about [testing in Postman](/Getting-Started#postman) is discussed below.
 
 
 ### Additional documentation
@@ -31,12 +32,14 @@ Detailed information about the returned data, examples of using it, and ways to 
 - [Player Data](Player-Data)
 - [Guild Data](Guild-Data)
 
+<br />
 
 ## Endpoints
 ### /enums
 Returns an object containing all of the game data enums.\
 **`Request Method:`** GET
 
+<br />
 
 ### /metadata
 Returns the metadata for the game.\
@@ -83,6 +86,7 @@ Indicates if the data should be returned using the enum values instead of assign
 }
 ```
 
+<br />
 
 ### /localization
 Returns multiple objects containing values for names and descriptions for several different languages.\
@@ -106,6 +110,7 @@ Indicates if the data should be returned using the enum values instead of assign
 }
 ```
 
+<br />
 
 ### /data
 Returns multiple objects containing various different game data. The data can be returned in one large request or in multiple small requests.\
@@ -144,6 +149,7 @@ Indicates if the data should be returned using the enum values instead of assign
 }
 ```
 
+<br />
 
 ### /player
 Returns a players profile including roster.\
@@ -172,6 +178,7 @@ Indicates if the data should be returned using the enum values instead of assign
 }
 ```
 
+<br />
 
 ### /playerArena
 Returns only a players arena profile. Includes Squad Arena, Fleet Arena, and Grand Arena.\
@@ -200,6 +207,7 @@ Indicates if the data should be returned using the enum values instead of assign
 }
 ```
 
+<br />
 
 ## Testing
 ### Postman

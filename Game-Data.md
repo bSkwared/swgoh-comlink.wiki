@@ -15,89 +15,91 @@ Specifies whether you want the game data to include NPC unit information. Curren
 **`requestSegment`**\
 Used to indicate if you want all of the data at once or to request it in pieces. When requesting it in pieces each segment will still return all available objects, but only specific ones will have the data in them. You can find a list of the specific objects that get returned with data in them below for each value.
 >`0` = All data, 200+ MB\
->`1` = Partial data A, about 50 MB\
->`2` = Partial data B, about 50 MB\
->`3` = Partial data C, 80+ MB, 50+ MB with includePveUnits: false\
->`4` = Partial data D, 25+ MB
+>`1` = Partial data, about 50 MB\
+>`2` = Partial data, about 50 MB\
+>`3` = Partial data, 80+ MB, 50+ MB with includePveUnits: false\
+>`4` = Partial data, 25+ MB
 
-**`requestSegment: 1`**\
-This will return data for the following objects:
+<details>
+<summary><b><code>requestSegment: 1</code></b><br />
+This request is about 50 MB and will return data for the following objects:</summary>
 - battleEnvironments
-- xpTable
-- material
-- category
-- helpEntry
-- skill
-- eventSampling
-- equipment
-- targetingSet
-- effect
-- requirement
-- powerUpBundle
-- table
-- unlckAnnouncementDefinition
 - battleTargetingRule
+- category
+- effect
+- effectIconPriority
 - environmentCollection
+- equipment
+- eventSampling
+- guildBanner
+- helpEntry
+- material
+- powerUpBundle
+- requirement
+- skill
+- targetingSet
 - playerTitle
 - persistentVfx
 - playerPortrait
-- effectIconPriority
-- guildBanner
 - socialStatus
 - timeZoneChangeConfig
+- table
+- unlockAnnouncementDefinition
+- xpTable
+</details>
 
 **`requestSegment: 2`**\
 This will return data for the following objects:
-- recipe
-- statProgression
-- challenge
-- warDefinition
 - ability
-- raidConfig
-- guildRaid
-- statModSet
-- statMod
-- guildExchangeItem
-- territoryBattleDefinition
-- territoryWarDefinition
+- challenge
 - challengeStyle
-- starterGuild
-- modRecommendation
-- territoryTournamentDefinition
-- seasonDefinition
-- mysteryBox
-- mysteryStatMod
 - cooldown
 - dailyActionCap
 - energyReward
-- seasonLeagueDefinition
-- seasonDivisionDefinition
-- seasonRewwardTable
-- scavengerConversionSet
-- unitGuideDefintion
 - galacticBundle
+- guildExchangeItem
+- guildRaid
 - linkedStoreItem
-- territoryTournamentLeagueDefinition
-- territoryTournamentDivisionDefinition
+- modRecommendation
+- mysteryBox
+- mysteryStatMod
+- raidConfig
+- recipe
 - savedSquadConfig
+- scavengerConversionSet
+- seasonDefinition
+- seasonDivisionDefinition
+- seasonRewardTable
+- seasonLeagueDefinition
+- starterGuild
+- statMod
+- statModSet
+- statProgression
+- territoryBattleDefinition
+- territoryTournamentDefinition
+- territoryTournamentDivisionDefinition
+- territoryTournamentLeagueDefinition
+- territoryWarDefinition
+- unitGuideDefintion
+- warDefinition
 
 **`requestSegment: 3`**\
 This will return data for the following objects:
-- units
 - relicTierDefinition
+- units
 
 **`requestSegment: 4`**\
 This will return data for the following objects:
+- artifactDefinition
+- artifactTierDefinition
+- calendarCategoryDefinition
 - campaign
 - conquestDefinition
 - conquestMission
-- artifactDefinition
 - consumeableDefinition
 - consumeableType
-- artifactTierDefinition
 - consumeableTierDefinition
-- recommendedSquad
-- unitGuideLayout
 - dailyLoginRewardDefinition
-- calendarCategoryDefinition
+- recommendedSquad
 - territoryTournamentDailyRewardTable
+- unitGuideLayout

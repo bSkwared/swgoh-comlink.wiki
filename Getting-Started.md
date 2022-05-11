@@ -37,13 +37,13 @@ Detailed information about the returned data, examples of using it, and ways to 
 ## Endpoints
 ### /enums
 Returns an object containing all of the game data enums.\
-**`Request Method:`** GET
+**Request Method:** GET
 
 <br />
 
 ### /metadata
 Returns the metadata for the game.\
-**`Request Method:`** POST
+**Request Method:** POST
 
 ##### Parameters
 **`payload`** *Object* | Optional\
@@ -90,7 +90,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ### /localization
 Returns multiple objects containing values for names and descriptions for several different languages.\
-**`Request Method:`** POST
+**Request Method:** POST
 ##### Parameters
 **`payload`** *Object*\
 The object containing request information. Contains id.
@@ -114,7 +114,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ### /data
 Returns multiple objects containing various different game data. The data can be returned in one large request or in multiple small requests.\
-**`Request Method:`** POST
+**Request Method:** POST
 
 ##### Parameters
 **`payload`** *Object*\
@@ -153,7 +153,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ### /player
 Returns a players profile including roster.\
-**`Request Method:`** POST
+**Request Method:** POST
 
 ##### Parameters
 **`payload`** *Object*\
@@ -182,7 +182,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ### /playerArena
 Returns only a players arena profile. Includes Squad Arena, Fleet Arena, and Grand Arena.\
-**`Request Method:`** POST
+**Request Method:** POST
 
 ##### Parameters
 **`payload`** *Object*\

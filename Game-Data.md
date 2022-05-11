@@ -23,6 +23,7 @@ Used to indicate if you want all of the data at once or to request it in pieces.
 <details>
 <summary><b><code>requestSegment: 1</code></b><br />
 This request is about 50 MB and will return data for the following objects:</summary>
+<ul>
 <li>battleEnvironments</li>
 <li>battleTargetingRule</li>
 <li>category</li>
@@ -46,6 +47,7 @@ This request is about 50 MB and will return data for the following objects:</sum
 <li>timeZoneChangeConfig</li>
 <li>unlockAnnouncementDefinition</li>
 <li>xpTable</li>
+</ul>
 </details>
 
 **`requestSegment: 2`**\

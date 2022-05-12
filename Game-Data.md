@@ -191,7 +191,34 @@ Used for calendar functionality and sort order.
 >**Referenced in:** `dailyLoginRewardDefinition`
 
 ### campaign
+Contains the information for all the playable content in the game that involves battles, such as Territory Battles, Cantina Battles, Marquees, and events. This object uses many identifiers including ones for mission nodes, events, territory zones, etc.. _The identifier listed below is only referencing the main campaign object that holds each type of content, Cantina Battles, Light Side Battles, Territory Battles, etc._\
+Used for defining many aspects about the content in the game including enemies, rewards, modifiers.
+>**Identifier:** _id_\
+>**Reference ID:** _campaignId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`equipment` => _missionIdentifier_\
+>&nbsp;&nbsp;`material` => _missionIdentifier_\
+>&nbsp;&nbsp;`statMod` => _missionIdentifier_\
+>&nbsp;&nbsp;`unitGuideDefinition` => _campaignElementIdentifier_\
+>**Reference ID:** _id_\
+>**Referenced in:** `territoryBattleDefinition`\
+>**Other references:**\
+>&nbsp;&nbsp;Also included in string for _"actionLinkDef.link"_ within `challenege`\
+>&nbsp;&nbsp;Also included in _"id"_ for _"requirementItem"_ within `requirement`
+ 
 ### category
+Contains lists of categories including alignment, professions, and factions.\
+Used for converting the category id to the actual names used in-game and to show if the category is visible in-game.
+>**Identifier:** _id_\
+>**Reference ID:** _categoryId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`units`\
+>&nbsp;&nbsp;`effect` => _category_\
+>&nbsp;&nbsp;`ability` => _category_\
+>&nbsp;&nbsp;`battleTargetingRule` => _category_\
+>&nbsp;&nbsp;`campaign` => _entryCategoryAllowed_\
+>&nbsp;&nbsp;`conquestMission` => _entryCategoryAllowed_\
+
 ### challenge
 ### challengeStyle
 ### conquestDefinition

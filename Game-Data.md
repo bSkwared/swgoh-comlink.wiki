@@ -128,9 +128,38 @@ This request will return data for the following objects:</summary>
 
 ## Main data objects
 This section will go over a brief description of what the object contains and what it is used for. It will also include the key used to identify the specific objects within them and the id used by other main objects to reference them along with the key that holds the location of the reference id. 
+
 ### ability
+Contains mechanics and descriptions for each ability in the game.\
+Used for displaying in-game descriptions and ability mechanics.
+>**Identifier:** _id_\
+>**Reference ID:** _abilityId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`units` => _basicAttackRef_\
+>&nbsp;&nbsp;`units` => _limitBreakRef_\
+>&nbsp;&nbsp;`units` => _uniqueAbilityRef_\
+>&nbsp;&nbsp;`units` => _leaderAbilityRef_\
+>&nbsp;&nbsp;`artifactDefinition` => _grantedAbility_\
+>&nbsp;&nbsp;`consumeableDefinition` => _grantedAbility_\
+>&nbsp;&nbsp;`conquestMission` => _grantedAbility_\
+>&nbsp;&nbsp;`territoryBattleDefinition` => _strategicAbilities_\
+>&nbsp;&nbsp;`territoryBattleDefinition` => _grantedAbilities_\
+>**Reference ID:** _abilityReference_\
+>**Referenced in:** `skill`
+
 ### artifactDefinition
+Contains the information and mechanics for all Data Disks.\
+Used for showing Data Disk information and granted mechanics.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none 
+
 ### artifactTierDefinition
+Contains the rarity information for Data Disks.\
+Used for getting rarity level and icon asset for Data Disks.
+>**Identifier:** _id_\
+>**Reference ID:** _tierId_\
+>**Referenced in:** `artificatDefinition`
 
 ### battleEnvironments
 Contains lists of environment prefabs and the sound file names that goes with them.\
@@ -155,6 +184,12 @@ Used for ability mechanics.
 >**Referenced in:** `ability` => _aiParams_
 
 ### calendarCategoryDefinition
+Contains details for Calendar categories.\
+Used for calendar functionality and sort order.
+>**Identifier:** _id_\
+>**Reference ID:** _category_\
+>**Referenced in:** `dailyLoginRewardDefinition`
+
 ### campaign
 ### category
 ### challenge

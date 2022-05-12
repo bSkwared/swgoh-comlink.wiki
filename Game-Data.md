@@ -1,4 +1,10 @@
-To retrieve game data from the api you will need to use the `/data` endpoint. If you do not have the latest game data version id you will need to first send a request to `/metadata` and grab the value from  `"latestGamedataVersion"` and use it for the `"version"` parameter. The request body will look like this:
+## Table of Contents
+1. [Getting the game data](Game-Data#getting-the-game-data)
+2. [Main data objects](Game-Data#main-data-objects)
+3. [Use cases](Game-Data#use-cases)
+
+## Getting the game data
+To retrieve game data from the api you will need to use the `/data` endpoint. If you do not have the latest game data version id you will need to first send a request to `/metadata` and grab the value from  _"latestGamedataVersion"_ and use it for the _"version"_ parameter. The request body will look like this:
 ```json
 {
  "payload": {
@@ -117,3 +123,99 @@ This request will return data for the following objects:</summary>
 <li>unitGuideLayout</li>
 </ul>
 </details>
+
+<br />
+
+## Major data objects
+This section will go over a brief description of what the object contains and what it is used for. It will also include the key used to identify the specific objects within them and the id used by other main objects to reference them along with the key that holds the location of the reference id. 
+### ability
+### artifactDefinition
+### artifactTierDefinition
+
+### battleEnvironments
+Contains lists of environment prefabs and the sound file names that goes with them.\
+Used for finding assets for `campaign`.
+>**Identifier:** _prefab_\
+>**Reference ID:** _prefab_\
+>**Referenced in:** `campaign` => _environment_ 
+
+### battleTargetingRule
+Contains targeting rules and definitions for abilities.\
+Used for ability mechanics.
+>**Identifier:** _id_\
+>**Reference ID:** _targetRuleId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`campaign` => _grantedAbilities_\
+>&nbsp;&nbsp;`territoryBattleDefinition` => _grantedAbilities_\
+>&nbsp;&nbsp;`artifactDefinition` => _grantedAbility_\
+>&nbsp;&nbsp;`consumeableDefinition` => _grantedAbility_\
+>**Reference ID:** _allyTargetingRule_\
+>**Referenced in:** `ability`\
+>**Reference ID:** _preferredEnemyTargetingRuleIdList_, _preferredAllyTargetingRuleIdList_\
+>**Referenced in:** `ability` => _aiParams_
+
+### calendarCategoryDefinition
+### campaign
+### category
+### challenge
+### challengeStyle
+### conquestDefinition
+### conquestMission
+### consumeableDefinition
+### consumeableTierDefinition
+### consumeableType
+### cooldown
+### dailyActionCap
+### dailyLoginRewardDefinition
+### effect
+### effectIconPriority
+### energyReward
+### environmentCollection
+### equipment
+### eventSampling
+### galacticBundle
+### guildBanner
+### guildExchangeItem
+### guildRaid
+### helpEntry
+### linkedStoreItem
+### material
+### modRecommendation
+### mysteryBox
+### mysteryStatMod
+### persistentVfx
+### playerPortrait
+### playerTitle
+### powerUpBundle
+### raidConfig
+### recipe
+### recommendedSquad
+### relicTierDefinition
+### requirement
+### savedSquadConfig
+### scavengerConversionSet
+### seasonDefinition
+### seasonDivisionDefinition
+### seasonLeagueDefinition
+### seasonRewardTable
+### skill
+### socialStatus
+### starterGuild
+### statMod
+### statModSet
+### statProgression
+### table
+### targetingSet
+### territoryBattleDefinition
+### territoryTournamentDailyRewardTable
+### territoryTournamentDefinition
+### territoryTournamentDivisionDefinition
+### territoryTournamentLeagueDefinition
+### territoryWarDefinition
+### timeZoneChangeConfig
+### unitGuideDefintion
+### unitGuideLayout
+### units
+### unlockAnnouncementDefinition
+### warDefinition
+### xpTable

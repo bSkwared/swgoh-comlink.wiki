@@ -220,14 +220,69 @@ Used for converting the category id to the actual names used in-game and to show
 >&nbsp;&nbsp;`conquestMission` => _entryCategoryAllowed_\
 
 ### challenge
+Contains the information related to all quests, achievements, feats, and dailies.\
+Used for defining rewards, completion requirements, and in-game details for the above.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none\
+>**Notes:** Even though every game mode that has a feat is defined in the game data, none of them include references to those feats in challenges. Feats use their id to point to what game mode and run of it they are used for.
+
 ### challengeStyle
+Contains further details on challenges.\
+Used to get assets, quest giver name (if any), and quest titles
+>**Identifier:** _id_\
+>**Reference ID:** _styleId_\
+>**Referenced in:** `challenge`\
+
 ### conquestDefinition
+Contains the details for every run of Conquest.\
+Used for getting conquest rewards, requirements, and sector information.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### conquestMission
+Contains additional details for each node in Conquest.\
+Used for getting assets, entry requirements, node energy cost, and node specific rewards.
+>**Identifier:** _id_\
+>**Reference ID:** _conquestArcadeMissionId_\
+>**Referenced in:** `conquestDefinition` => _node_
+
 ### consumeableDefinition
+Contains details for each consumeable used in Conquest such as stims and boosters.\
+Used for defining granted mechanics, functionality and information for consumeables.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `mysteryBox` => _previewItem_
+
 ### consumeableTierDefinition
+Contains additional details for Conquest consumeables.\
+Used for getting rarity and assets for consumeables.
+>**Identifier:** _id_\
+>**Reference ID:** _tierId_\
+>**Referenced in:** `consumeableDefinition`
+
 ### consumeableType
+Contains additional details for Conquest consumeables.\
+Used for getting type and asset for consumeables.
+>**Identifier:** _typeId_\
+>**Reference ID:** _consumeableTypeId_\
+>**Referenced in:** `consumeableDefinition`
+
 ### cooldown
+Contains several refresh cooldown costs and details for different things in the game.\
+Used for getting refresh cost amounts. 
+>**Identifier:** _typeId_\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### dailyActionCap
+Contains refresh\purchase limits and amounts for missions, stores, data cards and various other things in the game.\
+Used for getting limits and amounts for refreshing above.
+>**Identifier:** _id_\
+>**Reference ID:** _dailyBattleCapKey_\
+>**Referenced in:** `campaign` => _campaignNodeMission_
+
 ### dailyLoginRewardDefinition
 ### effect
 ### effectIconPriority

@@ -126,7 +126,7 @@ This request will return data for the following objects:</summary>
 
 <br />
 
-## Major data objects
+## Main data objects
 This section will go over a brief description of what the object contains and what it is used for. It will also include the key used to identify the specific objects within them and the id used by other main objects to reference them along with the key that holds the location of the reference id. 
 ### ability
 ### artifactDefinition

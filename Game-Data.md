@@ -323,7 +323,7 @@ Contains a list of gear objects.\
 Used for defining details, stats, and locations of gear.
 >**Identifier:** _id_\
 >**Reference ID:** none\
->**Referenced in:** `units` => _equipmentSet_
+>**Referenced in:** `units` => _equipmentSet_\
 >**Reference ID:** _id_\
 >**Referenced in:**\
 >&nbsp;&nbsp;`campaign` => _rewardPreview_\

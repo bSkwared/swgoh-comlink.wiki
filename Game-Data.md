@@ -463,7 +463,7 @@ Contains a list of gear/power up bundles to offer at set player levels.\
 Used for advertising power up bundles.
 >**Identifier:** _id_\
 >**Reference ID:** none\
->**Referenced in:** none\
+>**Referenced in:** none
 
 ### raidConfig
 ### recipe

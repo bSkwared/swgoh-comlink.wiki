@@ -248,26 +248,26 @@ Used for getting assets, entry requirements, node energy cost, and node specific
 >**Reference ID:** _conquestArcadeMissionId_\
 >**Referenced in:** `conquestDefinition` => _node_
 
-### consumeableDefinition
-Contains details for each consumeable used in Conquest such as stims and boosters.\
-Used for defining granted mechanics, functionality and information for consumeables.
+### consumableDefinition
+Contains details for each consumable used in Conquest such as stims and boosters.\
+Used for defining granted mechanics, functionality and information for consumables.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
 >**Referenced in:** `mysteryBox` => _previewItem_
 
-### consumeableTierDefinition
-Contains additional details for Conquest consumeables.\
-Used for getting rarity and assets for consumeables.
+### consumableTierDefinition
+Contains additional details for Conquest consumables.\
+Used for getting rarity and assets for consumables.
 >**Identifier:** _id_\
 >**Reference ID:** _tierId_\
->**Referenced in:** `consumeableDefinition`
+>**Referenced in:** `consumableDefinition`
 
-### consumeableType
-Contains additional details for Conquest consumeables.\
-Used for getting type and asset for consumeables.
+### consumableType
+Contains additional details for Conquest consumables.\
+Used for getting type and asset for consumables.
 >**Identifier:** _typeId_\
->**Reference ID:** _consumeableTypeId_\
->**Referenced in:** `consumeableDefinition`
+>**Reference ID:** _consumableTypeId_\
+>**Referenced in:** `consumableDefinition`
 
 ### cooldown
 Contains a list of objecets related to refresh cooldown costs and details for different things in the game.\
@@ -356,7 +356,7 @@ Used for defining the logo and color for Guild logos.
 >**Referenced in:** `socialStatus` => _guildLogo_
 
 ### guildExchangeItem
-Contains a list of resources that can be requested in Guild Eschange.\
+Contains a list of resources that can be requested in Guild Exchange.\
 Used for defining what resources, such as gear, that can be requested.
 >**Identifier:** none\
 >**Reference ID:** none\
@@ -398,14 +398,73 @@ Used for getting details and locations for game resources including relics, shar
 >&nbsp;&nbsp;`galacticBundle` => _inventoryItem_
 
 ### modRecommendation
-
+Contains a list of mod recommendations for each character in the game.\
+Used for showing recommeded mods.
+>**Identifier:** _id_\
+>**Reference ID:** _recommendationSetId_\
+>**Referenced in:** `units` => _modRecommendation_
 
 ### mysteryBox
+Contains a list of all prize boxes in the game.\
+Used for getting the information and contents of prize boxes rewarded in various game modes.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`campaign` => _primaryReward_\
+>&nbsp;&nbsp;`campaign` => _detailedReward_\
+>&nbsp;&nbsp;`conquestDefinition` => _primaryReward_\
+>&nbsp;&nbsp;`conquestDefinition` => _detailedReward_\
+>&nbsp;&nbsp;`territoryBattleDefinition` => _primaryReward_\
+>&nbsp;&nbsp;`territoryBattleDefinition` => _detailedReward_\
+>&nbsp;&nbsp;`territoryWarDefinition` => _primaryReward_\
+>&nbsp;&nbsp;`territoryWarDefinition` => _detailedReward_\
+>&nbsp;&nbsp;`challenge` => _reward_
+
 ### mysteryStatMod
+Contains a list of mod reward definitions.\
+Used for getting the details of the mods such as tier, rarity and set.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`campaign` => _rewardPreview_\
+>&nbsp;&nbsp;`campaign` => _firstCompleteRewardPreview_\
+>&nbsp;&nbsp;`campaign` => _instanceFirstCompleteRewardPreview_\
+>&nbsp;&nbsp;`mysteryBox` => _previewItem_
+
 ### persistentVfx
+Contains a list of visual effects.\
+Used for getting assets.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `effect` => _persistentVfxReference_
+
 ### playerPortrait
+Contains a list of player portraits.\
+Used for getting player portraits details.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`challenge` => _reward_\
+>&nbsp;&nbsp;`galacticBundle` => _inventoryItem_\
+>**Reference ID:** _playerPortraitId_\
+>**Referenced in:** `socialStatus` => _chatPortraits_
+
 ### playerTitle
+Contains a list of player titles.\
+Used for getting player title details.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `challenge` => _reward_\
+>**Reference ID:** _playerTitleId_\
+>**Referenced in:** `socialStatus` => _chatTitles_
+
 ### powerUpBundle
+Contains a list of gear/power up bundles to offer at set player levels.\
+Used for advertising power up bundles.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none\
+
 ### raidConfig
 ### recipe
 ### recommendedSquad

@@ -380,7 +380,7 @@ Used for getting information found on help screen.
 >**Referenced in:** none
 
 ### linkedStoreItem
-Contains a list of journey guide events.\
+Contains a list of store items linked to journey guide events.\
 Used for displaying Data Cards and bundles related to acquiring units for Journey Guide events.
 >**Identifier:** _linkId_\
 >**Reference ID:** _activityId_\

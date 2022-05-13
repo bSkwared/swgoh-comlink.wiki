@@ -191,7 +191,7 @@ Used for calendar functionality and sort order.
 >**Referenced in:** `dailyLoginRewardDefinition`
 
 ### campaign
-Contains the information for all the playable content in the game that involves battles, such as Territory Battles, Cantina Battles, Marquees, and events. This object uses many identifiers including ones for mission nodes, events, territory zones, etc.. _The identifier listed below is only referencing the main campaign object that holds each type of content, Cantina Battles, Light Side Battles, Territory Battles, etc._\
+Contains the information for all the playable content in the game that involves battles, such as Territory Battles, Cantina Battles, Marquees, and events. _This object uses many identifiers including ones for mission nodes, events, territory zones, etc.. The identifier listed below is only referencing the main campaign object that holds each type of content, Cantina Battles, Light Side Battles, Territory Battles, etc._\
 Used for defining many aspects about the content in the game including enemies, rewards, modifiers.
 >**Identifier:** _id_\
 >**Reference ID:** _campaignId_\
@@ -270,34 +270,136 @@ Used for getting type and asset for consumeables.
 >**Referenced in:** `consumeableDefinition`
 
 ### cooldown
-Contains several refresh cooldown costs and details for different things in the game.\
+Contains a list of objecets related to refresh cooldown costs and details for different things in the game.\
 Used for getting refresh cost amounts. 
 >**Identifier:** _typeId_\
 >**Reference ID:** none\
 >**Referenced in:** none
 
 ### dailyActionCap
-Contains refresh\purchase limits and amounts for missions, stores, data cards and various other things in the game.\
+Contains a list of objects relating to refresh\purchase limits and amounts for missions, stores, data cards and various other things in the game.\
 Used for getting limits and amounts for refreshing above.
 >**Identifier:** _id_\
 >**Reference ID:** _dailyBattleCapKey_\
 >**Referenced in:** `campaign` => _campaignNodeMission_
 
 ### dailyLoginRewardDefinition
+Contains a list of login calendar objects.\
+Used for showing rewards and details for calendars.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `requirement`
+
 ### effect
+Contains a list of effect objects for abilities.\
+Used for defining mechanics and functionality for abilities including status effects.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `ability` => _effectReference_
+
 ### effectIconPriority
+Contains an array of effect icons.\
+Used for determining in-game order of icons.
+>**Identifier:** none\
+>**Reference ID:** _persistentIcon_\
+>**Referenced in:** `effect`
+
 ### energyReward
+Contains a list of the free daily bonus energy.\
+Used for bonus energy definitions and functionality.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### environmentCollection
+Contains a list of environment prefabs.\
+Used for getting environment assets.
+>**Identifier:** _id_\
+>**Reference ID:** _environmentCollectionId_\
+>**Referenced in:** `campaign` => _campaignNodeEncounter_
+
 ### equipment
+Contains a list of gear objects.\
+Used for defining details, stats, and locations of gear.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** `units` => _equipmentSet_
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`campaign` => _rewardPreview_\
+>&nbsp;&nbsp;`challenge` => _reward_\
+>&nbsp;&nbsp;`galacticBundle` => _inventoryItem_\
+>&nbsp;&nbsp;`guildExchangeItem` => _item_\
+>&nbsp;&nbsp;`mysteryBox` => _previewItem_\
+>&nbsp;&nbsp;`recipe` => _ingredients_\
+>&nbsp;&nbsp;`scavengerConversionSet` => _consumable_
+
 ### eventSampling
+Contains a small list of data.\
+Is not used in relation to any of the other available data. 
+>**Identifier:** _eventId_\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### galacticBundle
+Contains the information for the Hyperdrive Bundle.\
+Used for showing in-game details and rewards for the bundle.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### guildBanner
+Contains the details for the Guild Logo.\
+Used for defining the logo and color for Guild logos.
+>**Identifier:** within _logoDefinition_ => _id_\
+>**Reference ID:** _guildBannerLogoID_\
+>**Referenced in:** `socialStatus` => _guildLogo_
+
 ### guildExchangeItem
+Contains a list of resources that can be requested in Guild Eschange.\
+Used for defining what resources, such as gear, that can be requested.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### guildRaid
+Contains a list of guild raids.\
+Used for basic information and assets for in-game raids screen.
+>**Identifier:** _id_\
+>**Reference ID:** _campaignNodeId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`campaign` => _campaignNode_\
+>&nbsp;&nbsp;`equipment` => _missionIdentifier_\
+>&nbsp;&nbsp;`material` => _missionIdentifier_
+
 ### helpEntry
+Contains information for in-game Help menu.\
+Used for getting information found on help screen.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### linkedStoreItem
+Contains a list of journey guide events.\
+Used for displaying Data Cards and bundles related to acquiring units for Journey Guide events.
+>**Identifier:** _linkId_\
+>**Reference ID:** _activityId_\
+>**Referenced in:** `unitGuideDefinition`
+
 ### material
+Contains a list of all materials and resources in the game except gear.\
+Used for getting details and locations for game resources including relics, shards, and slicing materials.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`campaign` => _rewardPreview_\
+>&nbsp;&nbsp;`dailyLoginRewardDefinition` => _reward_\
+>&nbsp;&nbsp;`recipe` => _ingredients_\
+>&nbsp;&nbsp;`galacticBundle` => _inventoryItem_
+
 ### modRecommendation
+
+
 ### mysteryBox
 ### mysteryStatMod
 ### persistentVfx

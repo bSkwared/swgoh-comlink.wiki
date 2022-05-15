@@ -44,7 +44,7 @@ This request will return data for the following objects:</summary>
 <li>[persistentVfx](/Game-Data#persistentvfx)</li>
 <li>[playerPortrait](/Game-Data#playerportrait)</li>
 <li>[playerTitle](/Game-Data#playertitle)</li>
-<li>[powerUpBundle](/Game-Data#powerbundle)</li>
+<li>[powerUpBundle](/Game-Data#powerupbundle)</li>
 <li>[requirement](/Game-Data#requirement)</li>
 <li>[skill](/Game-Data#skill)</li>
 <li>[socialStatus](/Game-Data#socialstatus)</li>
@@ -664,7 +664,7 @@ Used for functionality and defintion of time zones and rules for adjusting them.
 >**Reference ID:** none\
 >**Referenced in:** none
 
-### unitGuideDefintion
+### unitGuideDefinition
 Contains detailed information on all Journey Guide units.\
 Used for getting assets and information about the Journey Guide events.
 >**Identifier:** _activityId_\

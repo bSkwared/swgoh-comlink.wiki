@@ -611,9 +611,11 @@ Used for showing daily crystal rewards by League and Division.
 ### territoryTournamentDefinition
 Contains details for each Grand Arena. This also contains information on the older version of Grand Arena. The new version uses the string `_ga2_` in the id.\
 Used to define functionality for each round including assets, durations, limits, zone definitions, and points.
->**Identifier:** \
->**Reference ID:** \
->**Referenced in:** `seasonRewardTable` => _key_
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `seasonDefinition`\
+>**Reference ID:** _seasonId_\
+>**Referenced in:** [/player endpoint](/Player-Data) => _seasonStatus_
 
 ### territoryTournamentDivisionDefinition
 Contains a list of divisions for Grand Arena.\
@@ -621,6 +623,7 @@ Used for converting the division id into the in-game displayed division.
 >**Identifier:** _id_\
 >**Reference ID:** _divisionId_\
 >**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_\
+>**Referenced in:** [/player endpoint](/Player-Data) => _playerRankStatus_
 >**Reference ID:** _division_\
 >**Referenced in:**\
 >&nbsp;&nbsp;`seasonRewardTable` => _key_\
@@ -631,7 +634,9 @@ Contains a list of leagues for Grand Arena.\
 Used for getting assets and converting the league id into the rank or the rank into the id.
 >**Identifier:** _id_\
 >**Reference ID:** _leagueId_\
->**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_
+>**Referenced in:**\
+>&nbsp;&nbsp;`seasonDefinition` => _divisionSkillBoundary_\
+>&nbsp;&nbsp;[/player endpoint](/Player-Data) => _playerRankStatus_
 >
 >**Identifier:** _rank_\
 >**Reference ID:** _league_\
@@ -640,7 +645,18 @@ Used for getting assets and converting the league id into the rank or the rank i
 >&nbsp;&nbsp;`territoryTournamentDailyRewardTable` => _row_
 
 ### territoryWarDefinition
+Contains details about Territory War.\
+Used for defining structure and functionality of Territory Wars including rewards, points, zones, and granted abilities.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### timeZoneChangeConfig
+Contains information about player's time zones.\
+Used for functionality and defintion of time zones and rules for adjusting them.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
 
 ### unitGuideDefintion
 Contains detailed information on all Journey Guide units.\
@@ -687,5 +703,24 @@ Used for defining everything about units including stats, skills, crew, recommen
 >**Referenced in:** [/player endpoint](/Player-Data)
 
 ### unlockAnnouncementDefinition
+Contains a list of features in the game.\
+Used for announcing when a player unlocks certain features within the game such as allies, guilds, and mods.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### warDefinition
+Contains information about Galactic War.\
+Used for functionality of Galacitc War.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### xpTable
+Contains lists of information related to leveling up various things in the game.\
+Used for getting experience tables for leveling up mods and units. Also contains information used for calculating crew rating and galactic power.
+>**Identifier:** _id_\
+>**Reference ID:** _xpTableId_\
+>**Referenced in:** `units`\
+>**Reference ID:** _levelTableId_\
+>**Referenced in:** `statMod`

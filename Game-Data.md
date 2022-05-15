@@ -192,7 +192,7 @@ Used for calendar functionality and sort order.
 
 ### campaign
 Contains the information for all the playable content in the game that involves battles, such as Territory Battles, Cantina Battles, Marquees, and events. _This object uses many identifiers including ones for mission nodes, events, territory zones, etc.. The identifier listed below is only referencing the main campaign object that holds each type of content, Cantina Battles, Light Side Battles, Territory Battles, etc._\
-Used for defining many aspects about the content in the game including enemies, rewards, modifiers.
+Used for defining many aspects about the content in the game including enemies, rewards, and battle modifiers.
 >**Identifier:** _id_\
 >**Reference ID:** _campaignId_\
 >**Referenced in:**\
@@ -217,7 +217,7 @@ Used for converting the category id to the actual names used in-game and to show
 >&nbsp;&nbsp;`ability` => _category_\
 >&nbsp;&nbsp;`battleTargetingRule` => _category_\
 >&nbsp;&nbsp;`campaign` => _entryCategoryAllowed_\
->&nbsp;&nbsp;`conquestMission` => _entryCategoryAllowed_\
+>&nbsp;&nbsp;`conquestMission` => _entryCategoryAllowed_
 
 ### challenge
 Contains the information related to all quests, achievements, feats, and dailies.\
@@ -232,7 +232,7 @@ Contains further details on challenges.\
 Used to get assets, quest giver name (if any), and quest titles
 >**Identifier:** _id_\
 >**Reference ID:** _styleId_\
->**Referenced in:** `challenge`\
+>**Referenced in:** `challenge`
 
 ### conquestDefinition
 Contains the details for every run of Conquest.\
@@ -264,14 +264,14 @@ Used for getting rarity and assets for consumables.
 
 ### consumableType
 Contains additional details for Conquest consumables.\
-Used for getting type and asset for consumables.
+Used for getting type and assets for consumables.
 >**Identifier:** _typeId_\
 >**Reference ID:** _consumableTypeId_\
 >**Referenced in:** `consumableDefinition`
 
 ### cooldown
-Contains a list of objecets related to refresh cooldown costs and details for different things in the game.\
-Used for getting refresh cost amounts. 
+Contains a list of objects related to refresh cooldown costs and details for different things in the game.\
+Used for getting cooldown refresh cost amounts. 
 >**Identifier:** _typeId_\
 >**Reference ID:** none\
 >**Referenced in:** none
@@ -284,28 +284,28 @@ Used for getting limits and amounts for refreshing above.
 >**Referenced in:** `campaign` => _campaignNodeMission_
 
 ### dailyLoginRewardDefinition
-Contains a list of login calendar objects.\
+Contains all of the login calendars.\
 Used for showing rewards and details for calendars.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
 >**Referenced in:** `requirement`
 
 ### effect
-Contains a list of effect objects for abilities.\
+Contains a detailed list of all effects for abilities.\
 Used for defining mechanics and functionality for abilities including status effects.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
 >**Referenced in:** `ability` => _effectReference_
 
 ### effectIconPriority
-Contains an array of effect icons.\
+Contains an array of all effect icons.\
 Used for determining in-game order of icons.
 >**Identifier:** none\
 >**Reference ID:** _persistentIcon_\
 >**Referenced in:** `effect`
 
 ### energyReward
-Contains a list of the free daily bonus energy.\
+Contains information about the free daily bonus energy.\
 Used for bonus energy definitions and functionality.
 >**Identifier:** none\
 >**Reference ID:** none\
@@ -319,7 +319,7 @@ Used for getting environment assets.
 >**Referenced in:** `campaign` => _campaignNodeEncounter_
 
 ### equipment
-Contains a list of gear objects.\
+Contains all of the gear in the game.\
 Used for defining details, stats, and locations of gear.
 >**Identifier:** _id_\
 >**Reference ID:** none\
@@ -356,7 +356,7 @@ Used for defining the logo and color for Guild logos.
 >**Referenced in:** `socialStatus` => _guildLogo_
 
 ### guildExchangeItem
-Contains a list of resources that can be requested in Guild Exchange.\
+Contains a list of all the resources that can be requested in Guild Exchange.\
 Used for defining what resources, such as gear, that can be requested.
 >**Identifier:** none\
 >**Reference ID:** none\
@@ -387,7 +387,7 @@ Used for displaying Data Cards and bundles related to acquiring units for Journe
 >**Referenced in:** `unitGuideDefinition`
 
 ### material
-Contains a list of all materials and resources in the game except gear.\
+Contains information on all materials and resources in the game except gear.\
 Used for getting details and locations for game resources including relics, shards, and slicing materials.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
@@ -395,6 +395,7 @@ Used for getting details and locations for game resources including relics, shar
 >&nbsp;&nbsp;`campaign` => _rewardPreview_\
 >&nbsp;&nbsp;`dailyLoginRewardDefinition` => _reward_\
 >&nbsp;&nbsp;`recipe` => _ingredients_\
+>&nbsp;&nbsp;`scavengerConversionSet` => _item_\
 >&nbsp;&nbsp;`galacticBundle` => _inventoryItem_
 
 ### modRecommendation
@@ -405,7 +406,7 @@ Used for showing recommeded mods.
 >**Referenced in:** `units` => _modRecommendation_
 
 ### mysteryBox
-Contains a list of all prize boxes in the game.\
+Contains details on all prize boxes in the game.\
 Used for getting the information and contents of prize boxes rewarded in various game modes.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
@@ -439,7 +440,7 @@ Used for getting assets.
 >**Referenced in:** `effect` => _persistentVfxReference_
 
 ### playerPortrait
-Contains a list of player portraits.\
+Contains a list of all player portraits.\
 Used for getting player portraits details.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
@@ -450,7 +451,7 @@ Used for getting player portraits details.
 >**Referenced in:** `socialStatus` => _chatPortraits_
 
 ### playerTitle
-Contains a list of player titles.\
+Contains a list of all player titles.\
 Used for getting player title details.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
@@ -466,19 +467,109 @@ Used for advertising power up bundles.
 >**Referenced in:** none
 
 ### raidConfig
+Contains a small list of raid settings.\
+Used for defining roster refreshes.
+>**Identifier:** _id_\
+>**Reference ID:** _raidConfigId\
+>**Referenced in:** `campaign` => _compaignNodeMission_
+
 ### recipe
+Contains a list of all recipes.\
+Used for defining the ingredients and result of gear, character unlocking/upgrading, skill upgrading, relics, and mod slicing. 
+>**Identifier:** _id_\
+>**Reference ID:** _recipeId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`skill` => _tier_\
+>&nbsp;&nbsp;`equipment`\
+>**Reference ID:** _creationRecipeReference_\
+>**Referenced in:** `units`
+>**Reference ID:** _value_\
+>**Referenced in:** `table` => _row_
+
 ### recommendedSquad
+Contains a list of squads recommended for Journey Guide.\
+Used for defining recommended teams in Journey Guide.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `requirement`\
+>**Note:** `requirement` makes a reference to the id in elements _hideRequirement_ and _showRequirement_. You can use them to find the top level id by removing the `_Hide_Requirement` and `_Show_Requirement` from the `requirement` _id_.
+
 ### relicTierDefinition
+Contains a list of relic archetypes at each relic tier.\
+Used for calculating stats at each relic level.
+>**Identifier:** _id_\
+>**Reference ID:** _relicDefinitionId_ (array)\
+>**Referenced in:** `units` => _relicDefinition_
+
 ### requirement
+Contains a list of requirements for various things in the game.\
+Used for defining requirements for things in the game such as territory unlocks in Territory War, ship crew requirements, shipment unlocks, and content unlocks at player levels.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`dailyLoginRewardDefinition`\
+>&nbsp;&nbsp;`recipe` => _craftRequirement_\
+>&nbsp;&nbsp;`recommededSquad` => _hideRequirement_\
+>&nbsp;&nbsp;`recommededSquad` => _showRequirement_\
+>&nbsp;&nbsp;`territoryWarDefinition` => _unlockRequirement_\
+>**Reference ID:** _requirementId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`material` => _lookupMission_\
+>&nbsp;&nbsp;`campaign` => _conditionEntryCostOverride_\
+>&nbsp;&nbsp;`campaign` => _conditionalRewardsPreview_
+
 ### savedSquadConfig
+Contains a small list of saved squad configs.\
+Used for getting saved squad config for Grand Arena preset defense.
+>**Identifier:** _id_\
+>**Reference ID:** _savedSquadConfigId_\
+>**Referenced in:** `territoryTournamentDefinition`
+
 ### scavengerConversionSet
+Contains a list of relic material that is craftable by the scavenger.\
+Used for getting details on gear used to create relic material along with point values.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### seasonDefinition
+Contains a list of the Grand Arena season details. This also contains information on the older version of Grand Arena. The new version uses the string `_ga2_` in the id.\
+Used for defining general information for Grand Arena including minimum banners needed for reward, reward table, and division skill boundaries for that season.
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `territoryTournamentDefinition`
+ 
+
 ### seasonDivisionDefinition
+**OUTDATED:** Contains the information for Divisions based on the old version of Grand Arena Championships that went by Galactic Power.
+Used for nothing, the game uses territoryTournamentDivisionDefinition.
+>
+>
+
 ### seasonLeagueDefinition
+**OUTDATED:** Contains the information for Leagues for the old version of Grand Arena Championships.
+Used for nothing, the game uses territoryTournamentLeagueDefinition.
+>
+>
+
 ### seasonRewardTable
+Contains rewards information for Grand Arena . This also contains information on the older version of Grand Arena. The new version uses the string `_ga2_` in the id.\
+Used for defining general information for Grand Arena including minimum banners needed for reward, reward table, and division skill boundaries for that season.
+>**Identifier:** _id_\
+>**Reference ID:** _seasonRewardTableId_\
+>**Referenced in:** `seasonDefinition`
+>**Reference ID:** _roundSeasonRewardTableId_\
+>**Referenced in:** `territoryTournamentDefinition`
+
 ### skill
 ### socialStatus
 ### starterGuild
+Contains the information for the starter guilds.\
+Used for defining starter guild information.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### statMod
 ### statModSet
 ### statProgression
@@ -486,9 +577,39 @@ Used for advertising power up bundles.
 ### targetingSet
 ### territoryBattleDefinition
 ### territoryTournamentDailyRewardTable
+Contains a list of daily crystals rewarded at each Grand Arena League and Division ranking.\
+Used for showing daily crystal rewards by League and Division.
+>**Identifier:** _league_ & _division_ within _row_\
+>**Reference ID:** _league_ & _division_\
+>**Referenced in:** `seasonRewardTable` => _key_
+
+
 ### territoryTournamentDefinition
+Contains details for each Grand Arena. This also contains information on the older version of Grand Arena. The new version uses the string `_ga2_` in the id.\
+Used to define functionality for each round including assets, durations, limits, zone definitions, and points.
+
+
 ### territoryTournamentDivisionDefinition
+Contains a list of divisions for Grand Arena.\
+Used for converting the division id into the in-game displayed division.
+>**Identifier:** _id_\
+>**Reference ID:** _divisionId_\
+>**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_\
+>**Reference ID:** _division_\
+>**Referenced in:** `seasonRewardTable` => _key_\
+>**Referenced in:** `territoryTournamentDailyRewardTable` => _row_
+
 ### territoryTournamentLeagueDefinition
+Contains a list of leagues for Grand Arena.\
+Used for getting assets and converting the league id into the rank or the rank into the id.
+>**Identifier:** _id_\
+>**Reference ID:** _leagueId_\
+>**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_\
+>**Identifier:** _rank_\
+>**Reference ID:** _league_\
+>**Referenced in:** `seasonRewardTable` => _key_\
+>**Referenced in:** `territoryTournamentDailyRewardTable` => _row_
+
 ### territoryWarDefinition
 ### timeZoneChangeConfig
 ### unitGuideDefintion

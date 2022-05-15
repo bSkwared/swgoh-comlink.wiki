@@ -200,6 +200,8 @@ Used for defining many aspects about the content in the game including enemies, 
 >&nbsp;&nbsp;`material` => _missionIdentifier_\
 >&nbsp;&nbsp;`statMod` => _missionIdentifier_\
 >&nbsp;&nbsp;`unitGuideDefinition` => _campaignElementIdentifier_\
+>**Reference ID:** _feature_\
+>**Referenced in:** `unlockAnnouncementDefinition`\
 >**Reference ID:** _id_\
 >**Referenced in:** `territoryBattleDefinition`\
 >**Other references:**\
@@ -332,7 +334,9 @@ Used for defining details, stats, and locations of gear.
 >&nbsp;&nbsp;`guildExchangeItem` => _item_\
 >&nbsp;&nbsp;`mysteryBox` => _previewItem_\
 >&nbsp;&nbsp;`recipe` => _ingredients_\
->&nbsp;&nbsp;`scavengerConversionSet` => _consumable_
+>&nbsp;&nbsp;`scavengerConversionSet` => _consumable_\
+>**Reference ID:** _equipmentId_\
+>**Referenced in:** [/player endpoint](/Player-Data)
 
 ### eventSampling
 Contains a small list of data.\
@@ -482,7 +486,9 @@ Used for defining the ingredients and result of gear, character unlocking/upgrad
 >&nbsp;&nbsp;`skill` => _tier_\
 >&nbsp;&nbsp;`equipment`\
 >**Reference ID:** _creationRecipeReference_\
->**Referenced in:** `units`
+>**Referenced in:** `units`\
+>**Reference ID:** _promotionRecipeReference_\
+>**Referenced in:** `units`\
 >**Reference ID:** _value_\
 >**Referenced in:** `table` => _row_
 
@@ -517,6 +523,8 @@ Used for defining requirements for things in the game such as territory unlocks 
 >&nbsp;&nbsp;`material` => _lookupMission_\
 >&nbsp;&nbsp;`campaign` => _conditionEntryCostOverride_\
 >&nbsp;&nbsp;`campaign` => _conditionalRewardsPreview_
+>**Reference ID:** _additionalActivationRequirementId_\
+>**Referenced in:** `unitGuideDefinition`
 
 ### savedSquadConfig
 Contains a small list of saved squad configs.\
@@ -557,12 +565,28 @@ Contains rewards information for Grand Arena . This also contains information on
 Used for defining general information for Grand Arena including minimum banners needed for reward, reward table, and division skill boundaries for that season.
 >**Identifier:** _id_\
 >**Reference ID:** _seasonRewardTableId_\
->**Referenced in:** `seasonDefinition`
+>**Referenced in:** `seasonDefinition`\
 >**Reference ID:** _roundSeasonRewardTableId_\
 >**Referenced in:** `territoryTournamentDefinition`
 
 ### skill
+Contains information on abilities.\
+Used for leveling information for each tier information including recipe, required levels, is zeta, is omicron, and omicron area.
+>**Identifier:** _id_\
+>**Reference ID:** _skillId_\
+>**Referenced in:** `units` => _skillReference_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`campaign` => _forcedPlayerSquad_ => _skill_\
+>&nbsp;&nbsp;[/player endpoint => skill](/Player-Data)
+
 ### socialStatus
+Contains information for in-game chat.\
+Used for getting assets and information for portraits, titles, and guild logos to display in social areas such as in-game chat.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### starterGuild
 Contains the information for the starter guilds.\
 Used for defining starter guild information.
@@ -576,6 +600,7 @@ Used for defining starter guild information.
 ### table
 ### targetingSet
 ### territoryBattleDefinition
+
 ### territoryTournamentDailyRewardTable
 Contains a list of daily crystals rewarded at each Grand Arena League and Division ranking.\
 Used for showing daily crystal rewards by League and Division.
@@ -583,11 +608,12 @@ Used for showing daily crystal rewards by League and Division.
 >**Reference ID:** _league_ & _division_\
 >**Referenced in:** `seasonRewardTable` => _key_
 
-
 ### territoryTournamentDefinition
 Contains details for each Grand Arena. This also contains information on the older version of Grand Arena. The new version uses the string `_ga2_` in the id.\
 Used to define functionality for each round including assets, durations, limits, zone definitions, and points.
-
+>**Identifier:** \
+>**Reference ID:** \
+>**Referenced in:** `seasonRewardTable` => _key_
 
 ### territoryTournamentDivisionDefinition
 Contains a list of divisions for Grand Arena.\
@@ -596,25 +622,70 @@ Used for converting the division id into the in-game displayed division.
 >**Reference ID:** _divisionId_\
 >**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_\
 >**Reference ID:** _division_\
->**Referenced in:** `seasonRewardTable` => _key_\
->**Referenced in:** `territoryTournamentDailyRewardTable` => _row_
+>**Referenced in:**\
+>&nbsp;&nbsp;`seasonRewardTable` => _key_\
+>&nbsp;&nbsp;`territoryTournamentDailyRewardTable` => _row_
 
 ### territoryTournamentLeagueDefinition
 Contains a list of leagues for Grand Arena.\
 Used for getting assets and converting the league id into the rank or the rank into the id.
 >**Identifier:** _id_\
 >**Reference ID:** _leagueId_\
->**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_\
+>**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_
+>
 >**Identifier:** _rank_\
 >**Reference ID:** _league_\
->**Referenced in:** `seasonRewardTable` => _key_\
->**Referenced in:** `territoryTournamentDailyRewardTable` => _row_
+>**Referenced in:**\
+>&nbsp;&nbsp;`seasonRewardTable` => _key_\
+>&nbsp;&nbsp;`territoryTournamentDailyRewardTable` => _row_
 
 ### territoryWarDefinition
 ### timeZoneChangeConfig
+
 ### unitGuideDefintion
+Contains detailed information on all Journey Guide units.\
+Used for getting assets and information about the Journey Guide events.
+>**Identifier:** _activityId_\
+>**Reference ID:** _id_\
+>**Referenced in:** `campaign` => _campaignNode_\
+>**Reference ID:** _campaignId_\
+>**Referenced in:** `material` => _missionIdentifier_
+
 ### unitGuideLayout
+Contains information on the Journey Guide.\
+Used for defining the layout structure of the Journey Guide. 
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:**none
+
 ### units
+Contains all playable units in the game including non-playable characters at each rarity and various difficulties.\
+Used for defining everything about units including stats, skills, crew, recommended mods, recommended teams, and categories.
+>**Identifier:** _baseId_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`galacticBundle` => _unitUpgrade_\
+>&nbsp;&nbsp;`requirement` => _requirementItem_\
+>&nbsp;&nbsp;`campaign` => _baseEnemyItem_\
+>&nbsp;&nbsp;`campaign` => _mandatoryRosterUnit_\
+>**Reference ID:** _unitBaseId_\
+>**Referenced in:** `unitGuideDefinition`\
+>**Reference ID:** _unitDefId_\
+>**Referenced in:** `recommendedSquad`\
+>**Reference ID:** _unitGuideId_\
+>**Referenced in:** `unitGuideLayout`
+>
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`recipe` => _result_\
+>&nbsp;&nbsp;`requirement` => _requirementItem_\
+>&nbsp;&nbsp;`recommendedSquad` => _requirementItem_\
+>**Reference ID:** _unitDefReference_\
+>**Referenced in:** `material`\
+>**Reference ID:** _definitionId_\
+>**Referenced in:** [/player endpoint](/Player-Data)
+
 ### unlockAnnouncementDefinition
 ### warDefinition
 ### xpTable

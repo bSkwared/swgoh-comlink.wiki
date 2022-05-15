@@ -595,10 +595,45 @@ Used for defining starter guild information.
 >**Referenced in:** none
 
 ### statMod
+Contains information on mods.\
+Used for getting information on mods such as locations and tier up recipes. _Note: This object lists all mods by set, rarity, and slot. It does not have tier information like mods do in rewards which is why the id is 3 long instead of 5.
+>**Identifier:** _id_\
+>**Reference ID:** _definitionId_\
+>**Referenced in:** [/player endpoint](/Player-Data) => _rosterUnit_ => _equippedStatMod_
+
 ### statModSet
+Contains details on mod sets.\
+Used for getting stat calculations and requirements for mod sets.
+>**Identifier:** _id_\
+>**Reference ID:** _setId_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`statMod`\
+>&nbsp;&nbsp;`mysteryStatMod`\
+>**Reference ID:** _modSetId_\
+>**Referenced in:** `modRecommendation` => _setRecommendation_
+
 ### statProgression
+Contains a list of all stat tables for units.\
+Used for calculating unit stats at different gear tiers and rarity.
+>**Identifier:** _id_\
+>**Reference ID:** _statProgressionId_\
+>**Referenced in:** `units`
+
 ### table
+Contains lists of various tables.\
+Used for a lot of things such as defining Territory Battle points per wave, stat calculations, mod slicing, league promotions (OUTDATED), crew rating calculations, and galactic power calculations.
+>**Identifier:** _id_\
+>**Reference ID:** _tierUpRecipeTableId_\
+>**Referenced in:** `statMod`\
+>**Reference ID:** _encounterRewardTableId_\
+>**Referenced in:** `territoryBattleDefinition`
+
 ### targetingSet
+Contains a list of targeting settings.\
+Used for determining ai attack functionality.
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none
 
 ### territoryBattleDefinition
 Contains detailed information on Territory Battles.\

@@ -127,7 +127,11 @@ This request will return data for the following objects:</summary>
 <br />
 
 ## Main data objects
-This section will go over a brief description of what the object contains and what it is used for. It will also include the key used to identify the specific objects within them and the id used by other main objects to reference them along with the key that holds the location of the reference id. 
+The game's data is separated into several main objects. Most of the objects point to the other main objects to get additional information. This section will go over a brief description of what each object contains and what it is used for. It will also include the main key used to identify the specific objects within them and the id used by the other main objects to reference them.\
+**LEGEND:**
+- _Identifier_: the key that contains the value used to point at specific elements within the main object.
+- _Reference ID_: the key that contains the value in other objects that point to the Identifier in the object being talked about. 
+- _Referenced in_: the name of the main object the reference ID can be found in along with the key that holds the location of the reference id. The symbol => is used to indicate within. 
 
 ### ability
 Contains mechanics and descriptions for each ability in the game.\

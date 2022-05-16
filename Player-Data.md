@@ -80,11 +80,12 @@ The returned player data has several ways it can be expanded to include more det
 The most commonly used unit properties from rosterUnit are: 
 - **`skill`**: contains the _"id"_ and _"tier"_ for each skill. A skill must be upgraded at least once in order for it to show up in this list.
 - **`equipment`**: contains the _"id"_ and _"slot"_ for all gear equipped at the units current gear level.
-- **`equippedStatMod`**: 
-- **`purchasedAbilityId`**: 
-- **`definitionId`**: 
-- **`currentRarity`**: 
-- **`currentLevel`**: 
+- **`equippedStatMod`**:
+- **`purchasedAbilityId`**: contains the ability ids for special unit abilities that require special resources to unlock such as ultimate abilities.
+- **`id`**: the GUID that identifies that unit for that player.
+- **`definitionId`**: the main identifier for the unit.
+- **`currentRarity`**: current unit rarity.
+- **`currentLevel`**: current unit level.
 - **`currentTier`**: indicates the current gear level of the unit.
 - **`relic.currentTier `**: indicates the current relic level of the unit.
 

@@ -1,6 +1,12 @@
 ## Table of Contents
+1. [Getting player data](/Player-Data#getting_player_data)
+2. [Returned player data](/Player-Data#returned_player_data)
+3. [Expanding player data](/Player-Data#expanding_player_data)\
+&nbsp;3.a. [Grand Arena details](Player-Data#grand_arena_details)\
+&nbsp;3.b. [Roster details](Player-Data#grand_arena_details)
 
-## Getting the player data
+
+## Getting player data
 To retrieve player data from the api you will need to use the `/player` endpoint. The request body will look like this:
 ```json
 {
@@ -63,9 +69,23 @@ The returned data will look similar to this:
 **`seasonStatus`**: A list of the last three Grand Arena seasons that contains information about start and end times, points, league, and division.\
 **`rosterUnit`**: List of all units the player has unlocked along with detailed information about the progression of those units including equipped mods, skill tiers, equipped gear, gear level, relic level, and rarity.
 
-## Expanding returned player data
+<br />
+
+## Expanding player data
 The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](/Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint. 
 
-### Grand Arena Details
+### Grand Arena details
 
-### Roster Details
+### Roster details
+The most commonly used unit properties from rosterUnit are: 
+- **`skill`**: contains the "id" and "tier" for each skill. A skill must be upgraded at least once in order for it to show up in this list.
+- **`equipment`**: contains the "id" and "slot" for all gear equipped at the units current gear level.
+- **`equippedStatMod`**: contains the gear id and slot
+- **`purchasedAbilityId`**: 
+- **`definitionId`**: 
+- **`currentRarity`**: 
+- **`currentLevel`**: 
+- **`currentTier`**: 
+- **`relic.currentTier `**:
+
+

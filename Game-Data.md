@@ -127,11 +127,49 @@ This request will return data for the following objects:</summary>
 <br />
 
 ## Main data objects
-The game's data is separated into several main objects. Most of the objects point to the other main objects to get additional information. This section will go over a brief description of what each object contains and what it is used for. It will also include the main key used to identify the specific objects within them and the id used by the other main objects to reference them.\
+The game's data is separated into several main objects. Most of the objects point to the other main objects to get additional information. This section will go over a brief description of what each object contains and what it is used for. It will also include the main key used to identify the specific objects within them and the id used by the other main objects to reference them.
+
 **LEGEND:**
-- _Identifier_: the key that contains the value used to point at specific elements within the main object.
-- _Reference ID_: the key that contains the value in other objects that point to the Identifier in the object being talked about. 
-- _Referenced in_: the name of the main object the reference ID can be found in along with the key that holds the location of the reference id. The symbol => is used to indicate within. 
+>**Identifier:** is the key that contains the value used to point at specific elements within the main object.\
+>**Reference ID:** the key that contains the value in other objects that point to the Identifier in the object being talked about.\
+>**Referenced in:** the name of the main object the reference ID can be found in along with the key that holds the location of the reference id. The symbol => is used to indicate within.
+<details>
+<summary><b>Example:</b></summary>
+<pre>
+//Main Object
+units: [
+   0: {
+      "id": "BB8:SEVEN_STAR",    //Identifier A
+      "baseId": "BB8",           //Identifier B
+      ...
+   },...
+]
+
+//Referenced in object for ID A
+//Reference ID = id
+//Referenced in = requirement => requirementItem
+requirement: [
+   0: {
+      "requirementItem": [
+         0: {
+            "id": "BB8:SEVEN_STAR",
+            ...
+         },...
+      ],...
+   },...
+]
+
+//Referenced in object for ID B
+//Reference ID = unitBaseId
+//Reference in = unitGuideDefinition
+unitGuideDefinition: [
+   0: {
+      unitBaseId: "BB8",
+      ...
+   },...
+]
+</pre>
+</details>
 
 ### ability
 Contains mechanics and descriptions for each ability in the game.\

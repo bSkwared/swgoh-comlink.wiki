@@ -1,3 +1,6 @@
+## Table of Contents
+
+## Getting the player data
 To retrieve player data from the api you will need to use the `/player` endpoint. The request body will look like this:
 ```json
 {
@@ -8,8 +11,9 @@ To retrieve player data from the api you will need to use the `/player` endpoint
 }
 ```
 
+## Returned player data
 The returned data will look similar to this:
-```javascript
+<pre>
 {
   "rosterUnit": [],
   "playerRating": [],
@@ -20,19 +24,48 @@ The returned data will look similar to this:
   "seasonStatus": [],
   "selectedPlayerTitle": [],
   "selectedPlayerPortrait": [],
-  "name": string,
-  "level": integer,
-  "allyCode": string,
-  "PlayerId": string,
-  "guildId": string,
-  "guildName": string,
-  "guildLogoBackground": string,
-  "guildBannerColor": string,
-  "guildBannerLogo": string,
-  "guildTypeId": string,
-  "localTimeZoneOffsetMinutes": integer,
-  "lastActivityTime": string,
-  "lifetimeSeasonScore": string,
+  "name": "Kidori",
+  "level": 85,
+  "allyCode": "596966614",
+  "PlayerId": "xW1z7pRBS4q-aTs1uQjGys",
+  "guildId": "PdxGl_0-Tjec_h_qE5o9jA",
+  "guildName": "Galactic Kn??ghts",
+  "guildLogoBackground": "",
+  "guildBannerColor": "bright_blue_dark_blue",
+  "guildBannerLogo": "guild_icon_jedi",
+  "guildTypeId": "NORMAL",
+  "localTimeZoneOffsetMinutes": -240,
+  "lastActivityTime": "1651947547000",
+  "lifetimeSeasonScore": "246798",
 }
-```
+</pre>
 
+**`name`**: The player's in-game name.\
+**`level`**: The player's level.\
+**`allyCode`**: The player's ally code.\
+**`playerId`**: The player's assigned GUID.\
+**`guildId`**: The guild's assigned GUID.\
+**`guildName`**: The guild's name.\
+**`guildLogoBackground`**: The background used for the guild's logo icon.\
+**`guildBannerColor`**: The color scheme used for the guild's logo icon.\
+**`guildBannerLogo`**: The icon used to the guild's logo.\
+**`guildType`**: The guild's type. Indicates if the guild is a normal guild or a special type of guild such as a starter guild.\
+**`localTimeZoneOffsetMinutes`**: Indicates the offset from UTC that the player's time is set to.\
+**`lastActivityTime`**: The epoch time in seconds that the player last logged into the game.\
+**`lifetimeSeasonScore`**: The lifetime GAC score for the player. This is no longer used as the old GAC system no longer exists.\
+**`selectedPlayerTitle`**: The player's selected in-game title.\
+**`selectedPlayerPortrait`**: The player's selected in-game portrait.\
+**`unlockedPlayerTitle`**: A list of all titles the player has unlocked.\
+**`unlockedPlayerPortrait`**: A list of all portraits the player has unlocked.\
+**`profileStat`**: The complete list of statistics found on the player's STATS screen in-game.\
+**`pvpProfile`**: The player's Squad Arena and Fleet Arena ranks along with the team used in them last.\
+**`playerRating`**: The player's current Grand Arena Skill Rating, League, and Division.\
+**`seasonStatus`**: A list of the last three Grand Arena seasons that contains information about start and end times, points, league, and division.\
+**`rosterUnit`**: List of all units the player has unlocked along with detailed information about the progression of those units including equipped mods, skill tiers, equipped gear, gear level, relic level, and rarity.
+
+## Expanding returned player data
+The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](/Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint. 
+
+### Grand Arena Details
+
+### Roster Details

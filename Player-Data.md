@@ -80,7 +80,7 @@ The returned player data has several ways it can be expanded to include more det
 The most commonly used unit properties from rosterUnit are: 
 - **`skill`**: contains the _"id"_ and _"tier"_ for each skill. A skill must be upgraded at least once in order for it to show up in this list.
 - **`equipment`**: contains the _"id"_ and _"slot"_ for all gear equipped at the units current gear level.
-- **`equippedStatMod`**:
+- **`equippedStatMod`**: an array containing detailed information on all equipped mods
 - **`purchasedAbilityId`**: contains the ability ids for special unit abilities that require special resources to unlock such as ultimate abilities.
 - **`id`**: the GUID that identifies that unit for that player.
 - **`definitionId`**: the main identifier for the unit.
@@ -88,5 +88,14 @@ The most commonly used unit properties from rosterUnit are:
 - **`currentLevel`**: current unit level.
 - **`currentTier`**: indicates the current gear level of the unit.
 - **`relic.currentTier `**: indicates the current relic level of the unit.
+- **`id`***: the assigned GUID used to identify that specific unit in that specific players roster.
 
-
+The roster data can be expanded to include the following details:
+- **combatType**: indicates if the unit is a character or a ship
+- **isGalacticLegend**: indicates if the unit is a Galactic Legend
+- **baseId**: another main identifier for the unit
+- **name**: the in-game name of the unit
+- **categories**: includes alignment, professions, roles, and factions
+- **crew**: the id of each crew member
+- **skills**: All skills regardless of tier with details on zeta, omega, and omicron status
+- **mods**: Added details on set, slot, and pips (dots) along with better formatting of the data.

@@ -1,32 +1,36 @@
 ## Table of Contents
-1. [Documentation](/Getting-Started#documentation)
+1. [Installation](/Getting-Started#installation)
+   - [Environment Variables](/Getting-Started#environment-variables)
+   - [Deploying with Docker](/Getting-Started#deploying-with-docker)
+2. [Documentation](/Getting-Started#documentation)
    - [Built in Documentation](/Getting-Started#built-in-documentation)
    - [Additional Documentation](/Getting-Started#additional-documentation)
-2. [Endpoints](/Getting-Started#endpoints)
+3. [Endpoints](/Getting-Started#endpoints)
    - [/enums](/Getting-Started#enums)
    - [/metadata](/Getting-Started#metadata)
    - [/localization](/Getting-Started#localization)
    - [/data](/Getting-Started#data)
    - [/player](/Getting-Started#player)
    - [/playerArena](/Getting-Started#playerarena)
-3. [Testing](/Getting-Started#testing)
+4. [Testing](/Getting-Started#testing)
 
 <br />
 
 ## Installation
 SWGoH Comlink is provided in several ways:
-- **[Docker](https://www.docker.com/)&#8599; :** An executeable docker image can be obtained via the gitlab container registry at\
-`registry.gitlab.com/swgoh-tools/swgoh-comlink:latest` 
-- **Binary executeable:** A binary can be downloaded from [github](https://github.com/sw-goh-tools/swgoh-comlink/releases)&#8599;. Binaries are provided on a best effort basis with each release.
+- **Docker Image:** An executable docker image can be obtained via the gitlab container registry at `registry.gitlab.com/swgoh-tools/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images.
+- **Binary executable:** A binary can be downloaded from [github&#8599;](https://github.com/sw-goh-tools/swgoh-comlink/releases). Binaries are provided on a best effort basis with each release.
 
-It is recommended to run the service as a container.
+It is recommended to run Comlink as a container.
 
-## Environment Variables
+### Environment Variables
 
-- APP_NAME - **REQUIRED**. The name of your tool/application. This is used to identify your tool in the requests sent to the games APIs. This can also be specified using the --name or -n flag at the command line, but the environment variable method is recommended.
-- PORT - *OPTIONAL*. specifies which port to expose (more important if not running in docker).  Default is `3000`.  When running using docker, this doesn't matter- you just need to set the external port.
+- **`APP_NAME`** | Required \
+The name of your tool/application that will be used to identify your tool in the requests sent to the games APIs. Can also be specified using the `--name` or `-n` flag at the command line, but the environment variable method is recommended.
+- **`PORT`** | Optional \
+Specifies which port to expose. Default is `3000`. Can also be specified using the `--port` or `-p` flag at the command line. The chosen number is more important to set when not using Docker. When running using docker it doesn't matter as much, you just need to set the external port.
 
-## Deploying with Docker
+### Deploying with Docker
 
 The gitlab ci/cd process automatically publishes images to the gitlab container registry.
 
@@ -48,16 +52,11 @@ If the port from the example above (3200) is already in use in your environment,
 
 The `-d` option instructs docker to run as a daemon, and `--restart always` makes it so that the container will always start with docker / restart if it crashes.
 
+<br />
+
 ## Documentation
 ### Built in documentation
-There is an openapi.json file and Swagger UI (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has. 
-
-Swagger UI will display the information in a graphical way, which will also allow you to test the end points and download the response directly in the browser. Due to the file size of the response, the following endpoints may crash your browser:
-- /localization
-- /data
-
-To test out these endpoints it is better to use Postman and choose for it to download rather than display in the console. More information about [testing in Postman](/Getting-Started#postman) is discussed below.
-
+There is an openapi.json file and Redocly UI interface (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has. 
 
 ### Additional documentation
 Detailed information about the returned data, examples of using it, and ways to parse it can be found on these wiki pages:
@@ -244,7 +243,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ## Testing
 ### Postman
-To test using [Postman](https://www.postman.com/) you will need to first have SWGoH Comlink running. 
+To test using [Postman](https://www.postman.com/) you will need to first have Comlink running.
 
 Within Postman choose to create a new request. In the address bar put `http://localhost:3000/` followed by the endpoint you want to test. The above [endpoint](Getting-Started#endpoints) documentation will indicate if you should choose POST or GET for the request. You will also find examples of the request body that you can copy and paste directly to Postman. 
 

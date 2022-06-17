@@ -1,7 +1,6 @@
-# SWGoH Comlink
 This wiki will help you get started using SWGoH Comlink. It also includes detailed information on the endpoints, responses, and tips for parsing the data to help you find the information you are looking for to run your tools.
 
-You can find additional support at SWGoH Comlink Discord.
+You can find additional support on the [SWGoH Comlink Discord](https://discord.gg/zs3DwRrXQP).
 
 ## Navigation
 [Getting Started](Getting-Started)<br />

@@ -1,5 +1,3 @@
-First you will need to download the proper file as outlined in the [Readme.md](https://gitlab.com/swgoh-tools/swgoh-comlink/-/blob/master/README.md) documentation. Once you have downloaded the file you will need to run it. The api will be using Port 3000 by default. To change the port you will need to change the PORT variable which is also outlined in the Readme.
-
 ## Table of Contents
 1. [Documentation](/Getting-Started#documentation)
    - [Built in Documentation](/Getting-Started#built-in-documentation)
@@ -14,6 +12,41 @@ First you will need to download the proper file as outlined in the [Readme.md](h
 3. [Testing](/Getting-Started#testing)
 
 <br />
+
+## Installation
+SWGoH Comlink is provided in several ways:
+- **[Docker](https://www.docker.com/)&#8599; :** An executeable docker image can be obtained via the gitlab container registry at\
+`registry.gitlab.com/swgoh-tools/swgoh-comlink:latest` 
+- **Binary executeable:** A binary can be downloaded from [github](https://github.com/sw-goh-tools/swgoh-comlink/releases)&#8599;. Binaries are provided on a best effort basis with each release.
+
+It is recommended to run the service as a container.
+
+## Environment Variables
+
+- APP_NAME - **REQUIRED**. The name of your tool/application. This is used to identify your tool in the requests sent to the games APIs. This can also be specified using the --name or -n flag at the command line, but the environment variable method is recommended.
+- PORT - *OPTIONAL*. specifies which port to expose (more important if not running in docker).  Default is `3000`.  When running using docker, this doesn't matter- you just need to set the external port.
+
+## Deploying with Docker
+
+The gitlab ci/cd process automatically publishes images to the gitlab container registry.
+
+Updated images can be pulled and deployed directly from the registry.  Existing containers should be stopped and removed using a process similar to the below.
+
+```sh
+docker pull registry.gitlab.com/swgoh-tools/swgoh-comlink:latest
+docker stop swgoh-comlink
+docker rm swgoh-comlink
+docker run --name swgoh-comlink \
+  -d \
+  --restart always \
+  --env APP_NAME=your-app-name-goes-here \
+  -p 3200:3000 \
+  registry.gitlab.com/swgoh-tools/swgoh-comlink:latest
+```
+
+If the port from the example above (3200) is already in use in your environment, you can expose the service on a different port by changing the first port number, which is the external port that the internal port maps to.
+
+The `-d` option instructs docker to run as a daemon, and `--restart always` makes it so that the container will always start with docker / restart if it crashes.
 
 ## Documentation
 ### Built in documentation

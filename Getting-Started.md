@@ -1,5 +1,5 @@
 ## Table of Contents
-1. [Installation](/Getting-Started#installation)
+1. [Setup](/Getting-Started#setup)
    - [Environment Variables](/Getting-Started#environment-variables)
    - [Deploying with Docker](/Getting-Started#deploying-with-docker)
 2. [Documentation](/Getting-Started#documentation)
@@ -16,7 +16,7 @@
 
 <br />
 
-## Installation
+## Setup
 SWGoH Comlink is provided in several ways:
 - **Docker Image:** An executable docker image can be obtained via the gitlab container registry at `registry.gitlab.com/swgoh-tools/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images.
 - **Binary executable:** A binary can be downloaded from [github&#8599;](https://github.com/sw-goh-tools/swgoh-comlink/releases). Binaries are provided on a best effort basis with each release.

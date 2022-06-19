@@ -56,7 +56,7 @@ The `-d` option instructs docker to run as a daemon, and `--restart always` make
 
 ## Documentation
 ### Built in documentation
-There is an openapi.json file and Redocly UI interface (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has. 
+There is an openapi.json file and Redoc UI interface (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has. 
 
 ### Additional documentation
 Detailed information about the returned data, examples of using it, and ways to parse it can be found on these wiki pages:

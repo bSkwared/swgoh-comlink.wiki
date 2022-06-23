@@ -130,6 +130,9 @@ The object containing request information. Contains id.
 **`payload.id`** *String*\
 The localization version being requested. The latest localization version will always be found in the metadata endpoint in the key "latestLocalizationBundleVersion".
 
+**`unzip`** *Boolean*\
+Indicates if you want the data should be returned as a zipped file.
+
 **`enums`** *Boolean* | Optional\
 Indicates if the data should be returned using the enum values instead of assigned integers.
 
@@ -138,7 +141,8 @@ Indicates if the data should be returned using the enum values instead of assign
 {
   "payload": {
     "id": "AfjAusw7RraFX011_Kwi2Q"
-  }
+  },
+  "unzip": true
 }
 ```
 

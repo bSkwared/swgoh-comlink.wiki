@@ -571,7 +571,7 @@ Used for defining the ingredients and result of gear, character unlocking/upgrad
 >&nbsp;&nbsp;`equipment`\
 >**Reference ID:** _creationRecipeReference_\
 >**Referenced in:** `units`\
->**Reference ID:** _upgradeCostRecipeId_, _dustGrantRecipeId_\
+>**Reference ID:** _upgradeCostRecipeId_, _dustGrantRecipeId_, _rerollCostRecipeId_\
 >**Referenced in:** `datacronSet` => _tier_\
 >**Reference ID:** _promotionRecipeReference_\
 >**Referenced in:** `units`\

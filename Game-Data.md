@@ -117,6 +117,10 @@ This request will return data for the following objects:</summary>
 <li>[consumableType](/Game-Data#consumabletype)</li>
 <li>[consumableTierDefinition](/Game-Data#consumabletierdefinition)</li>
 <li>[dailyLoginRewardDefinition](/Game-Data#dailyloginrewarddefinition)</li>
+<li>[datacronSet](/Game-Data#datacronset)</li>
+<li>[datacronTemplate](/Game-Data#datacrontemplate)</li>
+<li>[datacronAffixTemplateSet](/Game-Data#datacronaffixtemplateset)</li>
+<li>[datacronHelpEntry](/Game-Data#datacronhelpentry)</li>
 <li>[recommendedSquad](/Game-Data#recommendedsquad)</li>
 <li>[territoryTournamentDailyRewardTable](/Game-Data#territorytournamentdailyrewardtable)</li>
 <li>[unitGuideLayout](/Game-Data#unitguidelayout)</li>
@@ -183,6 +187,7 @@ Used for displaying in-game descriptions and ability mechanics.
 >&nbsp;&nbsp;`conquestMission` => _grantedAbility_\
 >&nbsp;&nbsp;`territoryBattleDefinition` => _strategicAbilities_\
 >&nbsp;&nbsp;`territoryBattleDefinition` => _grantedAbilities_\
+>&nbsp;&nbsp;`datacronAffixTemplateSet` => _affix_\
 >**Reference ID:** _abilityReference_\
 >**Referenced in:** `skill`
 
@@ -217,6 +222,8 @@ Used for ability mechanics.
 >&nbsp;&nbsp;`territoryBattleDefinition` => _grantedAbilities_\
 >&nbsp;&nbsp;`artifactDefinition` => _grantedAbility_\
 >&nbsp;&nbsp;`consumeableDefinition` => _grantedAbility_\
+>**Reference ID:** _targetRule_\
+>**Referenced in:** `datacronAffixTemplateSet` => _affix_\
 >**Reference ID:** _allyTargetingRule_\
 >**Referenced in:** `ability`\
 >**Reference ID:** _preferredEnemyTargetingRuleIdList_, _preferredAllyTargetingRuleIdList_\
@@ -331,12 +338,50 @@ Used for showing rewards and details for calendars.
 >**Reference ID:** _id_\
 >**Referenced in:** `requirement`
 
+### datacronSet
+Contains a list of all datacron sets.\
+Used to define the expiration date for the datacron and holds ids for retrieving reroll amounts, upgrade costs, and dismantle details. Also includes assets.
+>**Identifier:** _id_\
+>**Reference ID:** _setId_\
+>**Referenced in:** `datacronTemplate`
+
+### datacronTemplate
+Contains a list of templates for each datacron set along with variations that have set bonuses at datacron levels 3, 6, and/or 9.\
+Used to define the requirements to activate each bonus and holds the id for the bonus mechanic details.
+>**Identifier:** _id_\
+>**Reference ID:** _referenceTemplateId_\
+>**Referenced in:** `datacronTemplate`\
+>**Reference ID:** _id_\
+>**Referenced in:**\
+>&nbsp;&nbsp;`territoryWarDefinition` => _detailedReward_\
+>&nbsp;&nbsp;`mysteryBox` => _previewItem_\
+>&nbsp;&nbsp;`conquestDefinition` => _primaryReward_, _detailedReward\
+>&nbsp;&nbsp;`dailyLoginRewardDefinition` => _reward_\
+
+### datacronAffixTemplateSet
+Contains a list of bonus mechanic details.\
+Used to retrieve bonus details such as stat amounts and the ids for the details of any bonus ability mechanic.
+>**Identifier:** _id_\
+>**Reference ID:** _affixTemplateSetId_\
+>**Referenced in:** `datacronTemplate` => _tier_\
+>**Reference ID:** _initialAffixTemplateSetId_\
+>**Referenced in:** `datacronTemplate` => _tier_
+
+### datacronHelpEntry
+Contains a list of the help entries found within the game for datacrons.\
+Used for giving help details.
+>**Identifier:** none\
+>**Reference ID:** none\
+>**Referenced in:** none
+
 ### effect
 Contains a detailed list of all effects for abilities.\
 Used for defining mechanics and functionality for abilities including status effects.
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
->**Referenced in:** `ability` => _effectReference_
+>**Referenced in:** `ability` => _effectReference_\
+>**Reference ID:** _abilityId_\
+>**Referenced in:** `datacronAffixTemplateSet` => _affix_
 
 ### effectIconPriority
 Contains an array of all effect icons.\

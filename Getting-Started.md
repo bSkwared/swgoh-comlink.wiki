@@ -43,6 +43,7 @@ docker rm swgoh-comlink
 docker run --name swgoh-comlink \
   -d \
   --restart always \
+  --network swgoh-comlink \
   --env APP_NAME=your-app-name-goes-here \
   -p 3200:3000 \
   registry.gitlab.com/swgoh-tools/swgoh-comlink:latest
@@ -51,6 +52,8 @@ docker run --name swgoh-comlink \
 If the port from the example above (3200) is already in use in your environment, you can expose the service on a different port by changing the first port number, which is the external port that the internal port maps to.
 
 The `-d` option instructs docker to run as a daemon, and `--restart always` makes it so that the container will always start with docker / restart if it crashes.
+
+If you are going to be running other services from the swgoh-tools projects and want them to be able to talk to each other directly on the same network, it's convenient to create a network for them such as `docker network create swgoh-comlink`.  This way they can address each other using the service name and internal ports, such as `http://swgoh-comlink:3000` rather than using the public IP address of your host, such as `http://192.168.1.100:3200`.
 
 <br />
 

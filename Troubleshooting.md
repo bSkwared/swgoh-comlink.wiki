@@ -1,7 +1,9 @@
 **Table of Content**
+
 [[_TOC_]]
 
 This page will be updated as issues arise.
+
 ### I'm receiving a 4xx HTTP response status.
 If you are receiving this kind of response status check the returned response body for the keys code and message to learn exactly what is happening. Below is a list of the response code enums.
 ```

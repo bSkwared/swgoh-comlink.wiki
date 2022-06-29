@@ -50,3 +50,5 @@ If you are receiving this kind of response status check the returned response bo
 Code 6 means your program was making too many requests to the api and it exceeded the [rate limit](https://gitlab.com/swgoh-tools/swgoh-comlink/-/wikis/FAQ#q-what-are-the-rate-limits) put in place by CG.
 
 Code 32 is generally caused by entering the wrong ally code.
+
+Visit [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#client_error_responses) if you would like to learn more about different response statuses.

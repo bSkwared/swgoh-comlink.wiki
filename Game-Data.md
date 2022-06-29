@@ -356,7 +356,7 @@ Used to define the requirements to activate each bonus and holds the id for the 
 >&nbsp;&nbsp;`territoryWarDefinition` => _detailedReward_\
 >&nbsp;&nbsp;`mysteryBox` => _previewItem_\
 >&nbsp;&nbsp;`conquestDefinition` => _primaryReward_, _detailedReward\
->&nbsp;&nbsp;`dailyLoginRewardDefinition` => _reward_\
+>&nbsp;&nbsp;`dailyLoginRewardDefinition` => _reward_
 
 ### datacronAffixTemplateSet
 Contains a list of bonus mechanic details.\

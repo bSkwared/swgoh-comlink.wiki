@@ -28,8 +28,9 @@ The returned data will look similar to this:
   "unlockedPlayerTitle": [],
   "unlockedPlayerPortrait": [],
   "seasonStatus": [],
-  "selectedPlayerTitle": [],
-  "selectedPlayerPortrait": [],
+  "datacron": [],
+  "selectedPlayerTitle": {},
+  "selectedPlayerPortrait": {},
   "name": "Kidori",
   "level": 85,
   "allyCode": "596966614",
@@ -67,7 +68,8 @@ The returned data will look similar to this:
 **`pvpProfile`**: The player's Squad Arena and Fleet Arena ranks along with the team used in them last.\
 **`playerRating`**: The player's current Grand Arena Skill Rating, League, and Division.\
 **`seasonStatus`**: A list of the last three Grand Arena seasons that contains information about start and end times, points, league, and division.\
-**`rosterUnit`**: List of all units the player has unlocked along with detailed information about the progression of those units including equipped mods, skill tiers, equipped gear, gear level, relic level, and rarity.
+**`rosterUnit`**: List of all units the player has unlocked along with detailed information about the progression of those units including equipped mods, skill tiers, equipped gear, gear level, relic level, and rarity.\
+**`datacron`**: List of all acquired datacrons the player has collected along with detailed information on them.
 
 <br />
 
@@ -82,20 +84,40 @@ The most commonly used unit properties from rosterUnit are:
 - **`equipment`**: contains the _"id"_ and _"slot"_ for all gear equipped at the units current gear level.
 - **`equippedStatMod`**: an array containing detailed information on all equipped mods
 - **`purchasedAbilityId`**: contains the ability ids for special unit abilities that require special resources to unlock such as ultimate abilities.
-- **`id`**: the GUID that identifies that unit for that player.
+- **`id`**: the assigned GUID used to identify that specific unit in that specific players roster.
 - **`definitionId`**: the main identifier for the unit.
 - **`currentRarity`**: current unit rarity.
 - **`currentLevel`**: current unit level.
 - **`currentTier`**: indicates the current gear level of the unit.
 - **`relic.currentTier `**: indicates the current relic level of the unit.
-- **`id`***: the assigned GUID used to identify that specific unit in that specific players roster.
 
 The roster data can be expanded to include the following details:
 - **combatType**: indicates if the unit is a character or a ship
 - **isGalacticLegend**: indicates if the unit is a Galactic Legend
 - **baseId**: another main identifier for the unit
 - **name**: the in-game name of the unit
-- **categories**: includes alignment, professions, roles, and factions
-- **crew**: the id of each crew member
-- **skills**: All skills regardless of tier with details on zeta, omega, and omicron status
-- **mods**: Added details on set, slot, and pips (dots) along with better formatting of the data.
+- **categories []**: includes alignment, professions, roles, and factions
+- **crew []**: the id of each crew member
+- **skills []**: All skills regardless of tier with details on zeta, omega, and omicron status
+- **mods []**: Added details on set, slot, and pips (dots) along with better formatting of the data.
+
+You will need the following collections from the `/data` endpoint:
+- `units`
+- `category`
+- `skill`
+- `statMod` | _optional_
+
+First cycle through each unit in the players `rosterUnit` using the _**definitionId**_ to match the _**id**_ in `units`. You can then use the following from `units`:
+ - _**combatType**_ for combatType
+ - _**baseId**_ for baseId
+ - _**nameKey**_ for name
+ - _**legend**_ for isGalacticLegend
+ - _**crew**_ (_**unitId**_) for crew
+ - Use each _**categoryId**_ to match the _**id**_ in `category` and return only the ones that have _**visible**_ set to true. Use this to create categories.
+ - Cycle through each _**skillReference**_ adding the _**skillId**_ for skill. For ships you will also need to use add _**skillReference[0].skillId**_ for each unit found in _**crew**_ in order to add the crew skills. If the skillId already exists in the unit's data found in the player roster you can skip it, otherwise add it along with _**tier**_ set to 1.
+
+For adjusting mods you can either use your own array to check the value in each position for each mod _**definitionId**_ found within _**equippedStatMod**_ or you can match the _**definitionId**_ to the _**id**_ in `statMod`. You can then add set, slot, and pips(rarity or dots) directly to the mod information.
+ - `statMod`: Return _**slot**_, _**setId**_, and _**rarity**_
+ - Array: The first number in _**definitionId**_ is the set id, the second number is the rarity (pips) and the third number is the slot with the value -1. You will need to add 1 to the slot if you want it to match how statMod returns the value otherwise you can use the following.\
+ **set** = {1:"Health", 2:"Offense", 3:"Defense", 4:"Speed", 5:"Critical Chance", 6:"Critical Damage", 7:"Potency", 8:"Tenacity"};\
+ **slot** = {1:"Square", 2:"Arrow", 3:"Diamond", 4:"Triangle", 5:"Circle", 6:"Plus/Cross"};

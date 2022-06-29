@@ -51,4 +51,4 @@ Code 6 means your program was making too many requests to the api and it exceede
 
 Code 32 is generally caused by entering the wrong ally code.
 
-Visit [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#client_error_responses) if you would like to learn more about different response statuses.
+Visit [mozilla.org&#8599;](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#client_error_responses) if you would like to learn more about different response statuses.

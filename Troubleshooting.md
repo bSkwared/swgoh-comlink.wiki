@@ -1,8 +1,8 @@
+This page will be updated as issues arise.
+
 **Table of Content**
 
 [[_TOC_]]
-
-This page will be updated as issues arise.
 
 ### I'm receiving a 4xx HTTP response status.
 If you are receiving this kind of response status check the returned response body for the keys code and message to learn exactly what is happening. Below is a list of the response code enums.
@@ -46,7 +46,6 @@ If you are receiving this kind of response status check the returned response bo
     "PLAYERRANKSTALE": 75
   }
 ```
-The most common errors are code 6 and 32. 
 
 Code 6 means your program was making too many requests to the api and it exceeded the [rate limit](https://gitlab.com/swgoh-tools/swgoh-comlink/-/wikis/FAQ#q-what-are-the-rate-limits) put in place by CG.
 

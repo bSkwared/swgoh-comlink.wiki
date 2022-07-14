@@ -116,7 +116,7 @@ First cycle through each unit in the players `rosterUnit` using the _**definitio
  - Use each _**categoryId**_ to match the _**id**_ in `category` and return only the ones that have _**visible**_ set to true. Use this to create categories.
  - Cycle through each _**skillReference**_ adding the _**skillId**_ for skill. For ships you will also need to use add _**skillReference[0].skillId**_ for each unit found in _**crew**_ in order to add the crew skills. If the skillId already exists in the unit's data found in the player roster you can skip it, otherwise add it along with _**tier**_ set to 1. It is best to do this as an array of objects containing the following keys: skillId (or id), name, tier, maxTier, isZeta, isOmicron, hasOmicron, and hasZeta. More details about this are below.
 
-To further expand skills, either during getting them from `units` or after you have all of the id and tier keys, you will need to match each _**skillId**_ to the _**id**_ in the `skill` collection. You can then add the following information to the skills object:
+To further expand skills, either during getting them from `units` or after you have all of the id and tier values, you will need to match each _**skillId**_ to the _**id**_ in the `skill` collection. You can then add the following information to the skills object:
  - _**nameKey**_ for name
  - _**tier.length + 1**_ for maxTier
  - _**isZeta**_ for isZeta

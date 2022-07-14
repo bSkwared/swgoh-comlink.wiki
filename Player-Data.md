@@ -114,7 +114,14 @@ First cycle through each unit in the players `rosterUnit` using the _**definitio
  - _**legend**_ for isGalacticLegend
  - _**crew**_ (_**unitId**_) for crew
  - Use each _**categoryId**_ to match the _**id**_ in `category` and return only the ones that have _**visible**_ set to true. Use this to create categories.
- - Cycle through each _**skillReference**_ adding the _**skillId**_ for skill. For ships you will also need to use add _**skillReference[0].skillId**_ for each unit found in _**crew**_ in order to add the crew skills. If the skillId already exists in the unit's data found in the player roster you can skip it, otherwise add it along with _**tier**_ set to 1.
+ - Cycle through each _**skillReference**_ adding the _**skillId**_ for skill. For ships you will also need to use add _**skillReference[0].skillId**_ for each unit found in _**crew**_ in order to add the crew skills. If the skillId already exists in the unit's data found in the player roster you can skip it, otherwise add it along with _**tier**_ set to 1. It is best to do this as an array of objects containing the following keys: skillId (or id), name, tier, maxTier, isZeta, isOmicron, hasOmicron, and hasZeta. More details about this are below.
+
+To further expand skills, either during getting them from `units` or after you have all of the id and tier keys, you will need to match each _**skillId**_ to the _**id**_ in the `skill` collection. You can then add the following information to the skills object:
+ - _**nameKey**_ for name
+ - _**tier.length + 1**_ for maxTier
+ - _**isZeta**_ for isZeta
+ - _**omicronMode**_ for isOmicron\
+For determining if the unit already has the zeta or omicron you will need to search each _**tier**_ in the `skill` collection for _**isZetaTier**_ or _**isOmicronTier**_ set to TRUE. You will then need to compare that _**tier**_ index + 1 to the _**tier**_ you got from _**rosterUnit**_ and you can set the hasOmicron and hasZeta to true or false depending on the result.
 
 For adjusting mods you can either use your own array to check the value in each position for each mod _**definitionId**_ found within _**equippedStatMod**_ or you can match the _**definitionId**_ to the _**id**_ in `statMod`. You can then add set, slot, and pips(rarity or dots) directly to the mod information.
  - `statMod`: Return _**slot**_, _**setId**_, and _**rarity**_

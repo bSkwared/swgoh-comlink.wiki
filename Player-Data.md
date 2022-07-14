@@ -124,6 +124,26 @@ To further expand skills, either during getting them from `units` or after you h
  - _**hasZeta**_ and _**hasOmicron**_: 
 For determining if the unit already has the zeta or omicron you will need to search each _**tier**_ in the `skill` collection for _**isZetaTier**_ or _**isOmicronTier**_ set to TRUE. You will then need to compare that _**tier**_ index + 1 to the _**tier**_ you got from _**rosterUnit**_ and you can set the hasOmicron and hasZeta to true or false depending on the result.
 
+**Omicron Enums**
+| Value | ENUM | Note |
+| ------ | ------ |  ------ |
+| 0 | DEFAULT | |
+| 1 | ALLOMICRON | |
+| 2 | PVEOMICRON | |
+| 3 | PVPOMICRON | |
+| 4 |GUILDRAIDOMICRON | |
+| 5 | TERRITORYSTRIKEOMICRON | Territory Battles Combat Missions Only |	
+| 6 | TERRITORYCOVERTOMICRON | Territory Battles Special Missions Only |
+| 7 | TERRITORYBATTLEBOTHOMICRON | Territory Battles |
+| 8 | TERRITORYWAROMICRON | Territory Wars |
+| 9 | TERRITORYTOURNAMENTOMICRON | Grand Arena |
+| 10 | WAROMICRON | Galactic War |
+| 11 | CONQUESTOMICRON | Conquest |
+| 12 | GALACTICCHALLENGEOMICRON | Galactic Challenges |
+| 13 | PVEEVENTOMICRON | |
+| 14 | TERRITORYTOURNAMENT3OMICRON | Grand Arena 3v3 Only |
+| 15 | TERRITORYTOURNAMENT5OMICRON | Grand Arena 5v5 Only |
+
 For adjusting mods you can either use your own array to check the value in each position for each mod _**definitionId**_ found within _**equippedStatMod**_ or you can match the _**definitionId**_ to the _**id**_ in `statMod`. You can then add set, slot, and pips(rarity or dots) directly to the mod information.
  - `statMod`: Return _**slot**_, _**setId**_, and _**rarity**_
  - Array: The first number in _**definitionId**_ is the set id, the second number is the rarity (pips) and the third number is the slot with the value -1. You will need to add 1 to the slot if you want it to match how statMod returns the value otherwise you can use the following.\

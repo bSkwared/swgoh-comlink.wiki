@@ -120,7 +120,8 @@ To further expand skills, either during getting them from `units` or after you h
  - _**nameKey**_ for name
  - _**tier.length + 1**_ for maxTier
  - _**isZeta**_ for isZeta
- - _**omicronMode**_ for isOmicron\
+ - _**omicronMode**_ for isOmicron
+ - _**hasZeta**_ and _**hasOmicron**_: 
 For determining if the unit already has the zeta or omicron you will need to search each _**tier**_ in the `skill` collection for _**isZetaTier**_ or _**isOmicronTier**_ set to TRUE. You will then need to compare that _**tier**_ index + 1 to the _**tier**_ you got from _**rosterUnit**_ and you can set the hasOmicron and hasZeta to true or false depending on the result.
 
 For adjusting mods you can either use your own array to check the value in each position for each mod _**definitionId**_ found within _**equippedStatMod**_ or you can match the _**definitionId**_ to the _**id**_ in `statMod`. You can then add set, slot, and pips(rarity or dots) directly to the mod information.

@@ -121,6 +121,7 @@ To further expand skills, either during getting them from `units` or after you h
  - _**tier.length + 1**_ for maxTier
  - _**isZeta**_ for isZeta
  - _**omicronMode**_ for isOmicron
+ - _**omicronMode**_ for omicronArea
  - _**hasZeta**_ and _**hasOmicron**_: 
 For determining if the unit already has the zeta or omicron you will need to search each _**tier**_ in the `skill` collection for _**isZetaTier**_ or _**isOmicronTier**_ set to TRUE. You will then need to compare that _**tier**_ index + 1 to the _**tier**_ you got from _**rosterUnit**_ and you can set the hasOmicron and hasZeta to true or false depending on the result.
 

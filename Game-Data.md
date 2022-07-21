@@ -130,12 +130,14 @@ This request will return data for the following objects:</summary>
 <br />
 
 ## Main data objects
-The game's data is separated into several main objects. Most of the objects point to the other main objects to get additional information. This section will go over a brief description of what each object contains and what it is used for. It will also include the main key used to identify the specific objects within them and the id used by the other main objects to reference them.
+The game's data is separated into several main collections. Most of the collections point to the other main collections to get additional information. This section will go over a brief description of what each collection contains and what it is used for. It will also include the main key used to identify the objects within that specific collection and the id used by the other main collections to reference them.
+
+_IMPORTANT:_ All values in the _**nameKey**_ and _**descKey**_ keys require using the data from the /localization endpoint to convert the value to the in-game displayed value. 
 
 **LEGEND:**
->**Identifier:** is the key that contains the value used to point at specific elements within the main object.\
->**Reference ID:** the key that contains the value in other objects that point to the Identifier in the object being talked about.\
->**Referenced in:** the name of the main object the reference ID can be found in along with the key that holds the location of the reference id. The symbol => is used to indicate within.
+>**Identifier:** is the key that contains the value used to point at that specific element/object within the main collection.\
+>**Reference ID:** the key in another collection that points to the Identifier in the collection being talked about.\
+>**Referenced in:** the name of the main collection the reference ID can be found in along with the key that holds the location of the reference id. The symbol => is used to indicate within.
 <details>
 <summary><b>Example:</b></summary>
 <pre>

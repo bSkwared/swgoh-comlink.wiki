@@ -58,7 +58,7 @@ The returned data will look similar to this:
 **`guildBannerLogo`**: The icon used to the guild's logo.\
 **`guildType`**: The guild's type. Indicates if the guild is a normal guild or a special type of guild such as a starter guild.\
 **`localTimeZoneOffsetMinutes`**: Indicates the offset from UTC that the player's time is set to.\
-**`lastActivityTime`**: The epoch time in seconds that the player last logged into the game.\
+**`lastActivityTime`**: The [epoch time](https://www.epochconverter.com/) in seconds that the player last logged into the game.\
 **`lifetimeSeasonScore`**: The lifetime GAC score for the player. This is no longer used as the old GAC system no longer exists.\
 **`selectedPlayerTitle`**: The player's selected in-game title.\
 **`selectedPlayerPortrait`**: The player's selected in-game portrait.\
@@ -74,9 +74,9 @@ The returned data will look similar to this:
 <br />
 
 ## Expanding player data
-The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](/Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint. 
+The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](/Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint.
 
-### Grand Arena details
+_IMPORTANT:_ All values in the _**nameKey**_ and _**descKey**_ keys require using the data from the /localization endpoint to convert the value to the in-game displayed value.
 
 ### Roster details
 The most commonly used unit properties from rosterUnit are: 
@@ -150,3 +150,9 @@ For adjusting mods you can either use your own array to check the value in each 
  - Array: The first number in _**definitionId**_ is the set id, the second number is the rarity (pips) and the third number is the slot with the value -1. You will need to add 1 to the slot if you want it to match how statMod returns the value otherwise you can use the following.\
  **set** = {1:"Health", 2:"Offense", 3:"Defense", 4:"Speed", 5:"Critical Chance", 6:"Critical Damage", 7:"Potency", 8:"Tenacity"};\
  **slot** = {1:"Square", 2:"Arrow", 3:"Diamond", 4:"Triangle", 5:"Circle", 6:"Plus/Cross"};
+
+
+### Grand Arena details
+
+
+### Datacron details

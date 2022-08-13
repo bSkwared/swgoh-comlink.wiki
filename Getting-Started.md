@@ -2,17 +2,19 @@
 1. [Setup](/Getting-Started#setup)
    - [Environment Variables](/Getting-Started#environment-variables)
    - [Deploying with Docker](/Getting-Started#deploying-with-docker)
-2. [Documentation](/Getting-Started#documentation)
+2. [HMAC Signing](/Getting-Started#hmac-signing)
+   - [Using postman](/Getting-Started#using-postman)
+3. [Documentation](/Getting-Started#documentation)
    - [Built in Documentation](/Getting-Started#built-in-documentation)
    - [Additional Documentation](/Getting-Started#additional-documentation)
-3. [Endpoints](/Getting-Started#endpoints)
+4. [Endpoints](/Getting-Started#endpoints)
    - [/enums](/Getting-Started#enums)
    - [/metadata](/Getting-Started#metadata)
    - [/localization](/Getting-Started#localization)
    - [/data](/Getting-Started#data)
    - [/player](/Getting-Started#player)
    - [/playerArena](/Getting-Started#playerarena)
-4. [Testing](/Getting-Started#testing)
+5. [Testing](/Getting-Started#testing)
 
 <br />
 
@@ -29,6 +31,10 @@ It is recommended to run Comlink as a container.
 The name of your tool/application that will be used to identify your tool in the requests sent to the games APIs. Can also be specified using the `--name` or `-n` flag at the command line, but the environment variable method is recommended.
 - **`PORT`** | Optional \
 Specifies which port to expose. Default is `3000`. Can also be specified using the `--port` or `-p` flag at the command line. The chosen number is more important to set when not using Docker. When running using docker it doesn't matter as much, you just need to set the external port.
+- **`ACCESS_KEY`** - used as the "public" key included in requests from users as part of the HMAC signing process
+- **`SECRET_KEY`** - used as the "private" key in the HMAC signing process
+- **`HMAC_MAX_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the past).  Helps prevent replay attacks.  Defaults to `30` seconds.
+- **`HMAC_MIN_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the future).  Helps prevent replay attacks. Defaults to `30` seconds.
 
 ### Deploying with Docker
 
@@ -56,6 +62,83 @@ The `-d` option instructs docker to run as a daemon, and `--restart always` make
 If you are going to be running other services from the swgoh-tools projects and want them to be able to talk to each other directly on the same network, it's convenient to create a network for them such as `docker network create swgoh-comlink`.  This way they can address each other using the service name and internal ports, such as `http://swgoh-comlink:3000` rather than using the public IP address of your host, such as `http://192.168.1.100:3200`.
 
 <br />
+
+## HMAC signing
+
+To prevent tampering with messages, replay attacks, or unauthorized access,
+an implementation of hash message authentication code (HMAC) is provided.
+By default it is disabled, unless the environment variables SECRET_KEY and
+ACCESS_KEY are provided.  Any clients authorized to use the service must
+also have a copy of these values to use to sign and send messages.
+
+The implementation used here is similar to AWS4, but simplified the request
+header must include the Authorization header in the format of:
+`HMAC-SHA256 Credential=<secret key goes here>,Signature=<message signature goes here>`
+
+The X-Date header must include the timestamp for when the message was generated
+in unix epoch time format.
+
+The SHA256 hash algorithm is used, using the secret key.
+
+The HMAC should add these attributes of the message in this order:
+- request time (the same value as in the X-Date header)
+- request method (the verb such as GET or POST)
+- request path (the API path, such as /metadata)
+- the md5 hash of the request body in hex format. If the request body is empty, use the empty string.  Otherwise, hash the stringified version of the JSON request.
+
+The hex digest of this process should be included as the Signature in the Authorization
+header.
+
+For convenience, the node client stub implements a compliant version of HMAC if
+it is initialized with the access key and secret to use.
+
+If there is a significant transmission delay between your client and server, or
+the system clock times do not match, you may need to adjust the max/min drift
+environment variables to allow more tolerance for the difference in timestamps
+so that the messages are accepted.
+
+### Using postman
+
+If you enable HMAC signing, you can use postman's pre-request scripts to
+implement HMAC signing.  Please refer to the [postman documentation for how to
+run the pre-request script for each request in the collection](https://learning.postman.com/docs/writing-scripts/pre-request-scripts/#re-using-pre-request-scripts) so that you
+do not need to modify every request.
+
+```js
+function getPath(url) {
+  var pathRegex = /.+?\:\/\/.+?(\/.+?)(?:#|\?|$)/;
+  var result = url.match(pathRegex);
+  return result && result.length > 1 ? result[1] : '';
+}
+function signPostRequest() {
+  const accessKey = pm.variables.get("accessKey");
+  const secretKey = pm.variables.get("secretKey");
+
+  if (accessKey && secretKey) {
+    const reqTime = `${(new Date()).getTime()}`;
+
+    // resolve the variables in the raw request body
+    const Property = require('postman-collection').Property;
+    const resolvedBody = Property.replaceSubstitutions(pm.request.body.raw || "{}", pm.variables.toObject())
+
+    const hmac = CryptoJS.algo.HMAC.create(CryptoJS.algo.SHA256, secretKey)
+    hmac.update(reqTime); // request time
+    hmac.update(request['method']); // verb e.g POST
+    hmac.update(getPath(request['url'])); // url e.g /authGuest
+
+    const hash = CryptoJS.MD5(JSON.stringify(JSON.parse(resolvedBody)));
+    hmac.update(hash.toString(CryptoJS.enc.Hex))
+    const hmacDigest = hmac.finalize().toString(CryptoJS.enc.Hex);
+
+    pm.request.headers.add({key: 'X-Date', value: reqTime});
+    pm.request.headers.add({
+      key: 'Authorization',
+      value: `HMAC-SHA256 Credential=${accessKey},Signature=${hmacDigest}`
+    });
+  }
+}
+signPostRequest();
+```
 
 ## Documentation
 ### Built in documentation

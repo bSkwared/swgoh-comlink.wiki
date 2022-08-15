@@ -2,8 +2,8 @@
 1. [Setup](/Getting-Started#setup)
    - [Environment Variables](/Getting-Started#environment-variables)
    - [Deploying with Docker](/Getting-Started#deploying-with-docker)
+   - [Deploying with GitHub](/Getting-Started#deploying-with-github)
 2. [HMAC Signing](/Getting-Started#hmac-signing)
-   - [Using postman](/Getting-Started#using-postman)
 3. [Documentation](/Getting-Started#documentation)
    - [Built in Documentation](/Getting-Started#built-in-documentation)
    - [Additional Documentation](/Getting-Started#additional-documentation)
@@ -15,6 +15,7 @@
    - [/player](/Getting-Started#player)
    - [/playerArena](/Getting-Started#playerarena)
 5. [Testing](/Getting-Started#testing)
+   - [Postman](/Getting-Started#Postman)
 
 <br />
 
@@ -61,7 +62,11 @@ The `-d` option instructs docker to run as a daemon, and `--restart always` make
 
 If you are going to be running other services from the swgoh-tools projects and want them to be able to talk to each other directly on the same network, it's convenient to create a network for them such as `docker network create swgoh-comlink`.  This way they can address each other using the service name and internal ports, such as `http://swgoh-comlink:3000` rather than using the public IP address of your host, such as `http://192.168.1.100:3200`.
 
-<br />
+### Deploying with Github
+If you do not want to use Docker to create your own applications and would like to just instantly host the service as is on Heroku you can use the following repos to help you quickly add it and get started.\
+[SWGOH Comlink deploy to Heroku](https://github.com/sw-goh-tools/heroku-swgoh-comlink)\
+[SWGOH Stats deploy to Heroku](https://github.com/sw-goh-tools/heroku-swgoh-stats)
+
 
 ## HMAC signing
 
@@ -97,48 +102,6 @@ the system clock times do not match, you may need to adjust the max/min drift
 environment variables to allow more tolerance for the difference in timestamps
 so that the messages are accepted.
 
-### Using postman
-
-If you enable HMAC signing, you can use postman's pre-request scripts to
-implement HMAC signing.  Please refer to the [postman documentation for how to
-run the pre-request script for each request in the collection](https://learning.postman.com/docs/writing-scripts/pre-request-scripts/#re-using-pre-request-scripts) so that you
-do not need to modify every request.
-
-```js
-function getPath(url) {
-  var pathRegex = /.+?\:\/\/.+?(\/.+?)(?:#|\?|$)/;
-  var result = url.match(pathRegex);
-  return result && result.length > 1 ? result[1] : '';
-}
-function signPostRequest() {
-  const accessKey = pm.variables.get("accessKey");
-  const secretKey = pm.variables.get("secretKey");
-
-  if (accessKey && secretKey) {
-    const reqTime = `${(new Date()).getTime()}`;
-
-    // resolve the variables in the raw request body
-    const Property = require('postman-collection').Property;
-    const resolvedBody = Property.replaceSubstitutions(pm.request.body.raw || "{}", pm.variables.toObject())
-
-    const hmac = CryptoJS.algo.HMAC.create(CryptoJS.algo.SHA256, secretKey)
-    hmac.update(reqTime); // request time
-    hmac.update(request['method']); // verb e.g POST
-    hmac.update(getPath(request['url'])); // url e.g /authGuest
-
-    const hash = CryptoJS.MD5(JSON.stringify(JSON.parse(resolvedBody)));
-    hmac.update(hash.toString(CryptoJS.enc.Hex))
-    const hmacDigest = hmac.finalize().toString(CryptoJS.enc.Hex);
-
-    pm.request.headers.add({key: 'X-Date', value: reqTime});
-    pm.request.headers.add({
-      key: 'Authorization',
-      value: `HMAC-SHA256 Credential=${accessKey},Signature=${hmacDigest}`
-    });
-  }
-}
-signPostRequest();
-```
 
 ## Documentation
 ### Built in documentation
@@ -340,3 +303,56 @@ Within Postman choose to create a new request. In the address bar put `http://lo
 In Postman under the address bar select `Body`, then select the `raw` option and change the type in the dropdown menu at the end to `JSON`. From there you will just paste the request body directly as is into the textbox.
 
 If the request is too large for your system to process within Postman, instead of choosing `Send`, click the down arrow next to it and select `Send and Download`. This will place it on your hard drive and you can try opening it with a different application that can handle the file size.
+
+If you enable HMAC signing, you can use postman's pre-request scripts to
+implement HMAC signing and add the script below to it. Please refer to the [postman documentation for how to
+run the pre-request script for each request in the collection](https://learning.postman.com/docs/writing-scripts/pre-request-scripts/#re-using-pre-request-scripts) so that you
+do not need to modify every request. 
+
+Alternatively you can just import the following two files into Postman where it everything has already been implemented for you: [Collection Import](https://gitlab.com/swgoh-tools/swgoh-comlink/-/raw/master/postman/swgoh-comlink.postman_collection.json?inline=false), [Environment Import](https://gitlab.com/swgoh-tools/swgoh-comlink/-/raw/master/postman/swgoh-comlink.postman_environment.json?inline=false)
+
+Use the following steps to modify it to your setup:
+
+1. Select the swgoh-comlink environment from the dropdown in the top right.
+2. Click the Environment Quick Look icon.
+3. Adjust the host, port, and protocol as needed for your Comlink service.
+4. If using HMAC enter your access key and secret key.
+5. Go to the swgoh-comlink Collection and select /metadata and run it. This should automatically assign localization and game version variables in the environment.
+6. You are ready to test it out. 
+
+```js
+// Pre-request Script for HMAC signing
+function getPath(url) {
+  var pathRegex = /.+?\:\/\/.+?(\/.+?)(?:#|\?|$)/;
+  var result = url.match(pathRegex);
+  return result && result.length > 1 ? result[1] : '';
+}
+function signPostRequest() {
+  const accessKey = pm.variables.get("accessKey");
+  const secretKey = pm.variables.get("secretKey");
+
+  if (accessKey && secretKey) {
+    const reqTime = `${(new Date()).getTime()}`;
+
+    // resolve the variables in the raw request body
+    const Property = require('postman-collection').Property;
+    const resolvedBody = Property.replaceSubstitutions(pm.request.body.raw || "{}", pm.variables.toObject())
+
+    const hmac = CryptoJS.algo.HMAC.create(CryptoJS.algo.SHA256, secretKey)
+    hmac.update(reqTime); // request time
+    hmac.update(request['method']); // verb e.g POST
+    hmac.update(getPath(request['url'])); // url e.g /authGuest
+
+    const hash = CryptoJS.MD5(JSON.stringify(JSON.parse(resolvedBody)));
+    hmac.update(hash.toString(CryptoJS.enc.Hex))
+    const hmacDigest = hmac.finalize().toString(CryptoJS.enc.Hex);
+
+    pm.request.headers.add({key: 'X-Date', value: reqTime});
+    pm.request.headers.add({
+      key: 'Authorization',
+      value: `HMAC-SHA256 Credential=${accessKey},Signature=${hmacDigest}`
+    });
+  }
+}
+signPostRequest();
+```

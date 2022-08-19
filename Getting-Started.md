@@ -2,7 +2,7 @@
 1. [Setup](/Getting-Started#setup)
    - [Environment Variables](/Getting-Started#environment-variables)
    - [Deploying with Docker](/Getting-Started#deploying-with-docker)
-   - [Deploying with GitHub](/Getting-Started#deploying-with-github)
+   - [Deploying with GitHub](/Getting-Started#deploying-with-github-to-heroku)
 2. [HMAC Signing](/Getting-Started#hmac-signing)
 3. [Documentation](/Getting-Started#documentation)
    - [Built in Documentation](/Getting-Started#built-in-documentation)
@@ -22,7 +22,7 @@
 ## Setup
 SWGoH Comlink is provided in several ways:
 - **Docker Image:** An executable docker image can be obtained via the gitlab container registry at `registry.gitlab.com/swgoh-tools/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images.
-- **Binary executable:** A binary can be downloaded from [github&#8599;](https://github.com/sw-goh-tools/swgoh-comlink/releases). Binaries are provided on a best effort basis with each release.
+- **Binary executable:** A binary can be downloaded from [github&#8599;](https://github.com/swgoh-utils/swgoh-comlink/releases). Binaries are provided on a best effort basis with each release.
 
 It is recommended to run Comlink as a container.
 
@@ -62,10 +62,10 @@ The `-d` option instructs docker to run as a daemon, and `--restart always` make
 
 If you are going to be running other services from the swgoh-tools projects and want them to be able to talk to each other directly on the same network, it's convenient to create a network for them such as `docker network create swgoh-comlink`.  This way they can address each other using the service name and internal ports, such as `http://swgoh-comlink:3000` rather than using the public IP address of your host, such as `http://192.168.1.100:3200`.
 
-### Deploying with Github
+### Deploying with Github to Heroku
 If you do not want to use Docker to create your own applications and would like to just instantly host the service as is on Heroku you can use the following repos to help you quickly add it and get started.\
-[SWGOH Comlink deploy to Heroku](https://github.com/sw-goh-tools/heroku-swgoh-comlink)\
-[SWGOH Stats deploy to Heroku](https://github.com/sw-goh-tools/heroku-swgoh-stats)
+[SWGOH Comlink deploy to Heroku](https://github.com/swgoh-utils/heroku-swgoh-comlink)\
+[SWGOH Stats deploy to Heroku](https://github.com/swgoh-utils/heroku-swgoh-stats)
 
 
 ## HMAC signing

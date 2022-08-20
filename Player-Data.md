@@ -153,6 +153,23 @@ For adjusting mods you can either use your own array to check the value in each 
 
 
 ### Grand Arena details
+Within `seasonStatus` contains the following fields:
+- `seasonId`: The identifier for the entire season.
+- `eventInstanceId`: The instance id. Includes the season number and start date and time.
+- `league`: The current league.
+- `wins`: INACTIVE - This field is not populated with information.
+- `losses`: INACTIVE - This field is not populated with information.
+- `seasonPoints`: Current points earned this season. Re-calculated at the end of each round.
+- `division`: Current division. Re-calculated at the end of each round.
+- `joinTime`: Time the player joined the event.
+- `endTime`: The time the entire season ends.
+- `remove`: UNCONFIRMED - The flag used to remove this season from the player profile
+- `rank`: Current rank within your league division.
+
+The only field to modify is the `division` and will use the `territoryTournamentDivisionDefinition` collection. Match the _**division**_ value from the player profile to the _**id**_ within `territoryTournamentDivisionDefinition` and return the _**nameKey**_. Alternatively you can manually create an object or named array in the following way.\
+**divisions** = { 5: 5, 10: 4, 15: 3, 20: 2, 25: 1 };
+
+If you would like to further  the seasonId can be used with the [territoryTournamentDefinition](/Game-Data#territorytournamentdefinition) and [seasonDefinition](/Game-Data#seasondefinition) collections to further modify or add details if desired.
 
 
 ### Datacron details

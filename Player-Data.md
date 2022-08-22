@@ -3,8 +3,9 @@
 1. [Getting player data](/Player-Data#getting_player_data)
 2. [Returned player data](/Player-Data#returned_player_data)
 3. [Expanding player data](/Player-Data#expanding_player_data)\
-    3\.a. [Grand Arena details](Player-Data#grand_arena_details)\
-    3\.b. [Roster details](Player-Data#grand_arena_details)
+    3.a. [Roster details](Player-Data#grand_arena_details)\
+    3.b. [Grand Arena details](Player-Data#grand_arena_details)\
+    3.c. [Datacron details](Player-Data#datacron_details)\
 
 ## Getting player data
 
@@ -23,7 +24,34 @@ To retrieve player data from the api you will need to use the `/player` endpoint
 
 The returned data will look similar to this:
 
-<pre>{ "rosterUnit": \[\], "playerRating": \[\], "profileStat": \[\], "pvpProfile": \[\], "unlockedPlayerTitle": \[\], "unlockedPlayerPortrait": \[\], "seasonStatus": \[\], "datacron": \[\], "selectedPlayerTitle": {}, "selectedPlayerPortrait": {}, "name": "Kidori", "level": 85, "allyCode": "596966614", "PlayerId": "xW1z7pRBS4q-aTs1uQjGys", "guildId": "PdxGl_0-Tjec_h_qE5o9jA", "guildName": "Galactic Kn??ghts", "guildLogoBackground": "", "guildBannerColor": "bright_blue_dark_blue", "guildBannerLogo": "guild_icon_jedi", "guildTypeId": "NORMAL", "localTimeZoneOffsetMinutes": -240, "lastActivityTime": "1651947547000", "lifetimeSeasonScore": "246798", }</pre>**`name`**: The player's in-game name.\
+<pre>
+{ 
+  "rosterUnit": [], 
+  "playerRating": [], 
+  "profileStat": [], 
+  "pvpProfile": [],  
+  "unlockedPlayerTitle": [], 
+  "unlockedPlayerPortrait": [], 
+  "seasonStatus": [], 
+  "datacron": [], 
+  "selectedPlayerTitle": {}, 
+  "selectedPlayerPortrait": {}, 
+  "name": "Kidori", 
+  "level": 85, 
+  "allyCode": "596966614", 
+  "PlayerId": "xW1z7pRBS4q-aTs1uQjGys", 
+  "guildId": "PdxGl_0-Tjec_h_qE5o9jA", 
+  "guildName": "Galactic Kn??ghts", 
+  "guildLogoBackground": "", 
+  "guildBannerColor": "bright_blue_dark_blue", 
+  "guildBannerLogo": "guild_icon_jedi", 
+  "guildTypeId": "NORMAL", 
+  "localTimeZoneOffsetMinutes": -240, 
+  "lastActivityTime": "1651947547000", 
+  "lifetimeSeasonScore": "246798"
+}
+</pre>
+**`name`**: The player's in-game name.\
 **`level`**: The player's level.\
 **`allyCode`**: The player's ally code.\
 **`playerId`**: The player's assigned GUID.\

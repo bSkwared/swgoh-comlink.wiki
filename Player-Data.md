@@ -1,11 +1,11 @@
 ## Table of Contents
 
-1. [Getting player data](/Player-Data#getting_player_data)
-2. [Returned player data](/Player-Data#returned_player_data)
-3. [Expanding player data](/Player-Data#expanding_player_data)\
-    3.a. [Roster details](Player-Data#grand_arena_details)\
-    3.b. [Grand Arena details](Player-Data#grand_arena_details)\
-    3.c. [Datacron details](Player-Data#datacron_details)\
+1. [Getting player data](/Player-Data#getting-player-data)
+2. [Returned player data](/Player-Data#returned-player-data)
+3. [Expanding player data](/Player-Data#expanding-player-data)\
+    3.a. [Roster details](Player-Data#roster-details)\
+    3.b. [Grand Arena details](Player-Data#grand-arena-details)\
+    3.c. [Datacron details](Player-Data#datacron-details)
 
 ## Getting player data
 

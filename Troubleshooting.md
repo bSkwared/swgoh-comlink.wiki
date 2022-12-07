@@ -47,7 +47,7 @@ If you are receiving this kind of response status check the returned response bo
   }
 ```
 
-Code 6 means your program was making too many requests to the api and it exceeded the [rate limit](https://github.com/swgoh-utils/swgoh-comlink/-/wikis/FAQ#q-what-are-the-rate-limits) put in place by CG.
+Code 6 means your program was making too many requests to the api and it exceeded the [rate limit](https://github.com/swgoh-utils/swgoh-comlink/wiki/FAQ#q-what-are-the-rate-limits) put in place by CG.
 
 Code 32 is generally caused by entering the wrong ally code.
 

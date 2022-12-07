@@ -21,7 +21,7 @@
 
 ## Setup
 SWGoH Comlink is provided in several ways:
-- **Docker Image:** An executable docker image can be obtained via the gitlab container registry at `registry.gitlab.com/swgoh-tools/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images.
+- **Docker Image:** An executable docker image can be obtained via the github container registry at `ghcr.io/swgoh-utils/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images.
 - **Binary executable:** A binary can be downloaded from [github&#8599;](https://github.com/swgoh-utils/swgoh-comlink/releases). Binaries are provided on a best effort basis with each release.
 
 It is recommended to run Comlink as a container.
@@ -39,12 +39,12 @@ Specifies which port to expose. Default is `3000`. Can also be specified using t
 
 ### Deploying with Docker
 
-The gitlab ci/cd process automatically publishes images to the gitlab container registry.
+The ci/cd process automatically publishes images to the github container registry.
 
 Updated images can be pulled and deployed directly from the registry.  Existing containers should be stopped and removed using a process similar to the below.
 
 ```sh
-docker pull registry.gitlab.com/swgoh-tools/swgoh-comlink:latest
+docker pull ghcr.io/swgoh-utils/swgoh-comlink:latest
 docker stop swgoh-comlink
 docker rm swgoh-comlink
 docker run --name swgoh-comlink \
@@ -53,7 +53,7 @@ docker run --name swgoh-comlink \
   --network swgoh-comlink \
   --env APP_NAME=your-app-name-goes-here \
   -p 3200:3000 \
-  registry.gitlab.com/swgoh-tools/swgoh-comlink:latest
+  ghcr.io/swgoh-utils/swgoh-comlink:latest
 ```
 
 If the port from the example above (3200) is already in use in your environment, you can expose the service on a different port by changing the first port number, which is the external port that the internal port maps to.
@@ -105,7 +105,7 @@ so that the messages are accepted.
 
 ## Documentation
 ### Built in documentation
-There is an openapi.json file and Redoc UI interface (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has. 
+There is an openapi.json file and Redoc UI interface (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has.
 
 ### Additional documentation
 Detailed information about the returned data, examples of using it, and ways to parse it can be found on these wiki pages:
@@ -298,7 +298,7 @@ Indicates if the data should be returned using the enum values instead of assign
 ### Postman
 To test using [Postman](https://www.postman.com/) you will need to first have Comlink running.
 
-Within Postman choose to create a new request. In the address bar put `http://localhost:3000/` followed by the endpoint you want to test. The above [endpoint](Getting-Started#endpoints) documentation will indicate if you should choose POST or GET for the request. You will also find examples of the request body that you can copy and paste directly to Postman. 
+Within Postman choose to create a new request. In the address bar put `http://localhost:3000/` followed by the endpoint you want to test. The above [endpoint](Getting-Started#endpoints) documentation will indicate if you should choose POST or GET for the request. You will also find examples of the request body that you can copy and paste directly to Postman.
 
 In Postman under the address bar select `Body`, then select the `raw` option and change the type in the dropdown menu at the end to `JSON`. From there you will just paste the request body directly as is into the textbox.
 
@@ -307,9 +307,9 @@ If the request is too large for your system to process within Postman, instead o
 If you enable HMAC signing, you can use postman's pre-request scripts to
 implement HMAC signing and add the script below to it. Please refer to the [postman documentation for how to
 run the pre-request script for each request in the collection](https://learning.postman.com/docs/writing-scripts/pre-request-scripts/#re-using-pre-request-scripts) so that you
-do not need to modify every request. 
+do not need to modify every request.
 
-Alternatively you can just import the following two files into Postman where it everything has already been implemented for you: [Collection Import](https://gitlab.com/swgoh-tools/swgoh-comlink/-/raw/master/postman/swgoh-comlink.postman_collection.json?inline=false), [Environment Import](https://gitlab.com/swgoh-tools/swgoh-comlink/-/raw/master/postman/swgoh-comlink.postman_environment.json?inline=false)
+Alternatively you can just import the following two files into Postman where it everything has already been implemented for you: [Collection Import](https://github.com/swgoh-utils/swgoh-comlink/-/raw/master/postman/swgoh-comlink.postman_collection.json?inline=false), [Environment Import](https://github.com/swgoh-utils/swgoh-comlink/-/raw/master/postman/swgoh-comlink.postman_environment.json?inline=false)
 
 Use the following steps to modify it to your setup:
 
@@ -318,7 +318,7 @@ Use the following steps to modify it to your setup:
 3. Adjust the host, port, and protocol as needed for your Comlink service.
 4. If using HMAC enter your access key and secret key.
 5. Go to the swgoh-comlink Collection and select /metadata and run it. This should automatically assign localization and game version variables in the environment.
-6. You are ready to test it out. 
+6. You are ready to test it out.
 
 ```js
 // Pre-request Script for HMAC signing

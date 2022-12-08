@@ -1,21 +1,21 @@
 ## Table of Contents
-1. [Setup](/Getting-Started#setup)
-   - [Environment Variables](/Getting-Started#environment-variables)
-   - [Deploying with Docker](/Getting-Started#deploying-with-docker)
-   - [Deploying with GitHub](/Getting-Started#deploying-with-github-to-heroku)
-2. [HMAC Signing](/Getting-Started#hmac-signing)
-3. [Documentation](/Getting-Started#documentation)
-   - [Built in Documentation](/Getting-Started#built-in-documentation)
-   - [Additional Documentation](/Getting-Started#additional-documentation)
-4. [Endpoints](/Getting-Started#endpoints)
-   - [/enums](/Getting-Started#enums)
-   - [/metadata](/Getting-Started#metadata)
-   - [/localization](/Getting-Started#localization)
-   - [/data](/Getting-Started#data)
-   - [/player](/Getting-Started#player)
-   - [/playerArena](/Getting-Started#playerarena)
-5. [Testing](/Getting-Started#testing)
-   - [Postman](/Getting-Started#Postman)
+1. [Setup](#setup)
+   - [Environment Variables](#environment-variables)
+   - [Deploying with Docker](#deploying-with-docker)
+   - [Deploying with GitHub](#deploying-with-github-to-heroku)
+2. [HMAC Signing](#hmac-signing)
+3. [Documentation](#documentation)
+   - [Built in Documentation](#built-in-documentation)
+   - [Additional Documentation](#additional-documentation)
+4. [Endpoints](#endpoints)
+   - [/enums](#enums)
+   - [/metadata](#metadata)
+   - [/localization](#localization)
+   - [/data](#data)
+   - [/player](#player)
+   - [/playerArena](#playerarena)
+5. [Testing](#testing)
+   - [Postman](#Postman)
 
 <br />
 
@@ -298,7 +298,7 @@ Indicates if the data should be returned using the enum values instead of assign
 ### Postman
 To test using [Postman](https://www.postman.com/) you will need to first have Comlink running.
 
-Within Postman choose to create a new request. In the address bar put `http://localhost:3000/` followed by the endpoint you want to test. The above [endpoint](Getting-Started#endpoints) documentation will indicate if you should choose POST or GET for the request. You will also find examples of the request body that you can copy and paste directly to Postman.
+Within Postman choose to create a new request. In the address bar put `http://localhost:3000/` followed by the endpoint you want to test. The above [endpoint](#endpoints) documentation will indicate if you should choose POST or GET for the request. You will also find examples of the request body that you can copy and paste directly to Postman.
 
 In Postman under the address bar select `Body`, then select the `raw` option and change the type in the dropdown menu at the end to `JSON`. From there you will just paste the request body directly as is into the textbox.
 

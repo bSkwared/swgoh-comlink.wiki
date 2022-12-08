@@ -1,11 +1,11 @@
 ## Table of Contents
 
-1. [Getting player data](/Player-Data#getting-player-data)
-2. [Returned player data](/Player-Data#returned-player-data)
-3. [Expanding player data](/Player-Data#expanding-player-data)\
-    3.a. [Roster details](Player-Data#roster-details)\
-    3.b. [Grand Arena details](Player-Data#grand-arena-details)\
-    3.c. [Datacron details](Player-Data#datacron-details)
+1. [Getting player data](#getting-player-data)
+2. [Returned player data](#returned-player-data)
+3. [Expanding player data](#expanding-player-data)\
+    3.a. [Roster details](#roster-details)\
+    3.b. [Grand Arena details](#grand-arena-details)\
+    3.c. [Datacron details](#datacron-details)
 
 ## Getting player data
 
@@ -77,7 +77,7 @@ The returned data will look similar to this:
 
 ## Expanding player data
 
-The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](/Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint.
+The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint.
 
 _IMPORTANT:_ All values in the **_nameKey_** and **_descKey_** keys require using the data from the /localization endpoint to convert the value to the in-game displayed value.
 
@@ -179,7 +179,7 @@ Within `seasonStatus` are the following fields:
 The only field that could use modifying is the `division` and will use the `territoryTournamentDivisionDefinition` collection. Match the **_division_** value from the player profile to the **_id_** within `territoryTournamentDivisionDefinition` and return the **_nameKey_**. Alternatively you can manually create an object or named array in the following way.\
 **divisions** = { 5: 5, 10: 4, 15: 3, 20: 2, 25: 1 };
 
-If you would like to further the seasonId can be used with the [territoryTournamentDefinition](/Game-Data#territorytournamentdefinition) and [seasonDefinition](/Game-Data#seasondefinition) collections to further modify or add details if desired.
+If you would like to further the seasonId can be used with the [territoryTournamentDefinition](Game-Data#territorytournamentdefinition) and [seasonDefinition](Game-Data#seasondefinition) collections to further modify or add details if desired.
 
 ### Datacron details
 
